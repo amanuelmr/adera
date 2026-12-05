@@ -22,13 +22,17 @@ const TEXT_PAIRS = [
   ['textSecondary', 'background'],
   ['textSecondary', 'surface'],
   ['textSecondary', 'backgroundElement'],
-  ['primary', 'background'],
-  ['primary', 'surface'],
+  ['primaryText', 'background'],
+  ['primaryText', 'surface'],
+  ['primaryText', 'backgroundElement'],
   ['onPrimary', 'primary'],
+  ['onSelected', 'selected'],
   ['onPrimaryContainer', 'primaryContainer'],
   ['danger', 'background'],
   ['danger', 'surface'],
   ['warning', 'surface'],
+  ['warning', 'warningContainer'],
+  ['danger', 'dangerContainer'],
   ['verified', 'surface'],
 ] as const;
 
@@ -40,10 +44,14 @@ describe.each(['light', 'dark'] as const)('%s theme', (mode) => {
   });
 });
 
-// Amber stars on a light card can't reach the 3:1 graphics minimum without
-// turning brown, so the light theme relies on the number always shown
-// beside them (and the stars' accessibility label). Dark mode has no such
-// trade-off, and must keep it.
-it('dark-theme stars meet the 3:1 graphics minimum on cards', () => {
-  expect(contrast(Colors.dark.rating, Colors.dark.surface)).toBeGreaterThanOrEqual(3);
+// Stars and rating bars are graphics: 3:1 against the card in both themes.
+it.each(['light', 'dark'] as const)('%s-theme stars meet the 3:1 graphics minimum on cards', (mode) => {
+  expect(contrast(Colors[mode].rating, Colors[mode].surface)).toBeGreaterThanOrEqual(3);
+});
+
+// The brand green is a fill, never text on the page: this guards against
+// someone pointing a text colour at it.
+it('the brand green is too light for text on white, so text uses primaryText', () => {
+  expect(contrast(Colors.light.primary, Colors.light.background)).toBeLessThan(4.5);
+  expect(contrast(Colors.light.primaryText, Colors.light.background)).toBeGreaterThanOrEqual(4.5);
 });

@@ -18,14 +18,14 @@ export function EmptyState({ icon, title, body, action }: EmptyStateProps) {
   const theme = useTheme();
   return (
     <View style={styles.container}>
-      <View style={[styles.iconWrap, { backgroundColor: theme.primaryContainer }]}>
-        <Icon name={icon} size={32} color="onPrimaryContainer" />
+      <View style={[styles.iconWrap, { backgroundColor: theme.backgroundElement }]}>
+        <Icon name={icon} size={34} color="text" strokeWidth={1.8} />
       </View>
-      <ThemedText type="headline" style={styles.center}>
+      <ThemedText type="subtitle" style={styles.center}>
         {title}
       </ThemedText>
       {body ? (
-        <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
+        <ThemedText themeColor="textSecondary" style={styles.center}>
           {body}
         </ThemedText>
       ) : null}
@@ -42,9 +42,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.four,
   },
   iconWrap: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
+    width: 80,
+    height: 80,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.two,

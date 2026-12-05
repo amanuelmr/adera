@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 
-import { Elevation, Radius, Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type CardProps = ViewProps & {
@@ -11,12 +11,11 @@ export type CardProps = ViewProps & {
   accessibilityLabel?: string;
 };
 
-/** A white (in dark mode, raised) surface on the page, with a hairline border and light depth. */
+/** A white (in dark mode, raised) surface on the page, with a fine outline and no shadow. */
 export function Card({ onPress, flush, style, children, accessibilityLabel, ...rest }: CardProps) {
   const theme = useTheme();
   const base = [
     styles.card,
-    Elevation.card,
     { backgroundColor: theme.surface, borderColor: theme.border },
     !flush && styles.padded,
     style,
@@ -42,12 +41,12 @@ export function Card({ onPress, flush, style, children, accessibilityLabel, ...r
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: Radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
     overflow: 'hidden',
   },
   padded: {
-    padding: Spacing.twoHalf,
+    padding: Spacing.three,
   },
   pressed: {
     opacity: 0.85,

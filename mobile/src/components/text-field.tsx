@@ -1,10 +1,11 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { fontFamilyFor } from '@/lib/fonts';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 
 export type TextFieldProps = TextInputProps & {
   label: string;
@@ -17,6 +18,7 @@ export type TextFieldProps = TextInputProps & {
 export function TextField({ label, error, style, ...inputProps }: TextFieldProps) {
   const theme = useTheme();
   const { i18n } = useTranslation();
+  const [focused, setFocused] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -28,13 +30,22 @@ export function TextField({ label, error, style, ...inputProps }: TextFieldProps
           styles.input,
           {
             color: theme.text,
-            backgroundColor: theme.backgroundElement,
-            borderColor: error ? theme.danger : 'transparent',
+            backgroundColor: theme.surface,
+            borderColor: error ? theme.danger : focused ? theme.text : theme.borderStrong,
+            borderWidth: focused || error ? 2 : 1.5,
             fontFamily: fontFamilyFor(400, i18n.language === 'am'),
           },
           style,
         ]}
         {...inputProps}
+        onFocus={(e) => {
+          setFocused(true);
+          inputProps.onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          inputProps.onBlur?.(e);
+        }}
       />
       {error ? (
         <ThemedText type="small" themeColor="danger" accessibilityLiveRegion="polite">
@@ -47,14 +58,13 @@ export function TextField({ label, error, style, ...inputProps }: TextFieldProps
 
 const styles = StyleSheet.create({
   container: {
-    gap: Spacing.one,
+    gap: Spacing.two,
   },
   input: {
-    minHeight: 44,
-    borderRadius: Spacing.two,
-    borderWidth: 1,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
+    minHeight: 52,
+    borderRadius: Radius.md,
+    paddingHorizontal: 14,
+    paddingVertical: Spacing.twoHalf,
     fontSize: 16,
   },
 });

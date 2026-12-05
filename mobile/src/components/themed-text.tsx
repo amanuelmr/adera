@@ -28,7 +28,7 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
   const { i18n } = useTranslation();
 
   const composed: StyleProp<TextStyle>[] = [
-    { color: theme[themeColor ?? (LINK_TYPES.has(type) ? 'primary' : 'text')] },
+    { color: theme[themeColor ?? (LINK_TYPES.has(type) ? 'primaryText' : 'text')] },
     styles[type === 'linkPrimary' ? 'link' : type],
     style,
   ];
@@ -54,23 +54,26 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
   return <Text style={[...composed, fontStyle]} {...rest} />;
 }
 
-// The type scale. Body text is regular weight; hierarchy comes from size and
-// weight steps rather than everything being small and bold.
+// The type scale. Body text is regular weight; titles are extra-bold and set
+// slightly tight, like the logo; hierarchy comes from size and weight steps
+// rather than everything being small and bold.
 const styles = StyleSheet.create({
   title: {
     fontSize: 30,
-    lineHeight: 36,
-    fontWeight: 700,
+    lineHeight: 34,
+    fontWeight: 800,
+    letterSpacing: -0.6,
   },
   subtitle: {
-    fontSize: 22,
-    lineHeight: 28,
-    fontWeight: 600,
+    fontSize: 21,
+    lineHeight: 26,
+    fontWeight: 800,
+    letterSpacing: -0.3,
   },
   headline: {
-    fontSize: 18,
-    lineHeight: 24,
-    fontWeight: 600,
+    fontSize: 17,
+    lineHeight: 22,
+    fontWeight: 700,
   },
   default: {
     fontSize: 16,
@@ -90,12 +93,12 @@ const styles = StyleSheet.create({
   caption: {
     fontSize: 12,
     lineHeight: 16,
-    fontWeight: 500,
+    fontWeight: 600,
   },
   link: {
     fontSize: 14,
     lineHeight: 20,
-    fontWeight: 600,
+    fontWeight: 700,
   },
   code: {
     fontFamily: Fonts.mono,
