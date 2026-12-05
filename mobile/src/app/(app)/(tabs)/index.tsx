@@ -45,7 +45,7 @@ export default function DiscoverScreen() {
               </View>
             </View>
             <Pressable
-              onPress={() => router.push('/search')}
+              onPress={() => router.navigate('/explore')}
               accessibilityRole="search"
               accessibilityLabel={t('nav.search')}
               style={({ pressed }) => [

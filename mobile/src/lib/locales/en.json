@@ -369,7 +369,10 @@
   "tabs": {
     "home": "Home",
     "activity": "Activity",
-    "account": "Account"
+    "account": "Account",
+    "explore": "Explore",
+    "review": "Review",
+    "profile": "Profile"
   },
   "events": {
     "response": "You have a new response to your review.",
@@ -426,7 +429,9 @@
     "all": "All",
     "unread": "Unread",
     "caughtUp": "You're all caught up.",
-    "empty": "Nothing here yet."
+    "empty": "Nothing here yet.",
+    "signedOutTitle": "Your activity lives here",
+    "signedOutBody": "Sign in to see responses to your reviews, helpful votes, and updates on places you added."
   },
   "share": {
     "thisPlace": "This place",
@@ -482,5 +487,9 @@
     "deleteConfirm": "Delete",
     "deletedTitle": "Account scheduled for deletion",
     "deletedBody": "It will be erased on {{date}}. To keep it, sign in again before then."
+  },
+  "write": {
+    "placeholder": "Which place did you go to?",
+    "intro": "Search for the place you went to, then rate it in a few quick steps."
   }
 }

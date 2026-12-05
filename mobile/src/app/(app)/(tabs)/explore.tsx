@@ -17,7 +17,7 @@ import { useCategories } from '@/features/targets/queries';
 import { TargetCard } from '@/features/targets/target-card';
 import { useTheme } from '@/hooks/use-theme';
 
-export default function SearchScreen() {
+export default function ExploreScreen() {
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ category?: string }>();
   const categories = useCategories();
@@ -42,10 +42,9 @@ export default function SearchScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea} edges={['bottom']}>
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
         <View style={styles.searchRow}>
           <TextInput
-            autoFocus
             value={query}
             onChangeText={setQuery}
             placeholder={t('search.placeholder')}
