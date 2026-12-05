@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/config"
 )
 
 var jsonLDPattern = regexp.MustCompile(`(?s)<script type="application/ld\+json">(.*?)</script>`)
@@ -29,7 +29,7 @@ func jsonLD(t *testing.T, body string) map[string]any {
 }
 
 func TestDiscoveryPages(t *testing.T) {
-	a := newTestAPIWith(t, func(c *config.Config) { c.BaseURL = "https://adera.example" })
+	a := newTestAPIWith(t, func(c *config.Config) { c.BaseURL = "https://kudosay.example" })
 	mod := a.register("discmod")
 	a.grantRoles(&mod, "moderator")
 
@@ -79,7 +79,7 @@ func TestDiscoveryPages(t *testing.T) {
 		require.NotNil(t, ld)
 		assert.Equal(t, "LocalBusiness", ld["@type"])
 		assert.Equal(t, "Discovery Rated Café", ld["name"])
-		assert.Equal(t, "https://adera.example/t/"+ratedSlug, ld["url"])
+		assert.Equal(t, "https://kudosay.example/t/"+ratedSlug, ld["url"])
 		rating := ld["aggregateRating"].(map[string]any)
 		assert.Equal(t, "4.3", rating["ratingValue"])
 		assert.Equal(t, float64(3), rating["reviewCount"])
@@ -105,11 +105,11 @@ func TestDiscoveryPages(t *testing.T) {
 		for _, u := range set.URLs {
 			locs[u.Loc] = u.LastMod
 		}
-		assert.Contains(t, locs, "https://adera.example/")
-		assert.Contains(t, locs, "https://adera.example/c/restaurant_cafe")
-		assert.Contains(t, locs, "https://adera.example/t/"+ratedSlug)
-		assert.Regexp(t, `^\d{4}-\d{2}-\d{2}$`, locs["https://adera.example/t/"+ratedSlug])
-		assert.Contains(t, locs, "https://adera.example/t/"+a.slugOf(electronics))
+		assert.Contains(t, locs, "https://kudosay.example/")
+		assert.Contains(t, locs, "https://kudosay.example/c/restaurant_cafe")
+		assert.Contains(t, locs, "https://kudosay.example/t/"+ratedSlug)
+		assert.Regexp(t, `^\d{4}-\d{2}-\d{2}$`, locs["https://kudosay.example/t/"+ratedSlug])
+		assert.Contains(t, locs, "https://kudosay.example/t/"+a.slugOf(electronics))
 
 		user := a.register("discpending")
 		status, created := a.do("POST", "/api/v1/targets", map[string]any{

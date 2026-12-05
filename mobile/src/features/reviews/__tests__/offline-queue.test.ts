@@ -100,7 +100,7 @@ it('removes a job once it succeeds', async () => {
 
 it('does not lose a job enqueued while the queue is still loading from storage', async () => {
   await AsyncStorage.setItem(
-    'adera.offline-queue.v1',
+    'kudosay.offline-queue.v1',
     JSON.stringify([{ type: 'helpful-vote', id: 'old', userId: 'user-1', reviewId: 'r0', voted: true }])
   );
   const queue = loadQueue();
@@ -155,7 +155,7 @@ it('clearing the queue drops every job and the photos it held', async () => {
   await queue.clearQueue();
 
   expect(queue.getQueueSnapshot()).toHaveLength(0);
-  expect(JSON.parse((await AsyncStorage.getItem('adera.offline-queue.v1')) ?? 'null')).toEqual([]);
+  expect(JSON.parse((await AsyncStorage.getItem('kudosay.offline-queue.v1')) ?? 'null')).toEqual([]);
   const { deletePersistedPhoto } = require('../photos');
   expect(deletePersistedPhoto).toHaveBeenCalledWith('file:///doc/review-photo-1.jpg');
   expect(deletePersistedPhoto).toHaveBeenCalledWith('file:///doc/review-photo-2.jpg');

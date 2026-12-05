@@ -1,4 +1,4 @@
-// Command api is the Adera backend service.
+// Command api is the Kudosay backend service.
 //
 // Usage:
 //
@@ -20,17 +20,17 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/adera-platform/backend/internal/app"
-	"github.com/adera-platform/backend/internal/auth"
-	"github.com/adera-platform/backend/internal/media"
-	"github.com/adera-platform/backend/internal/notifications"
-	"github.com/adera-platform/backend/internal/platform/config"
-	"github.com/adera-platform/backend/internal/platform/database"
-	"github.com/adera-platform/backend/internal/platform/logging"
-	"github.com/adera-platform/backend/internal/platform/storage"
-	"github.com/adera-platform/backend/internal/privacy"
-	"github.com/adera-platform/backend/internal/reviews"
-	"github.com/adera-platform/backend/migrations"
+	"github.com/kudosay-platform/backend/internal/app"
+	"github.com/kudosay-platform/backend/internal/auth"
+	"github.com/kudosay-platform/backend/internal/media"
+	"github.com/kudosay-platform/backend/internal/notifications"
+	"github.com/kudosay-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/database"
+	"github.com/kudosay-platform/backend/internal/platform/logging"
+	"github.com/kudosay-platform/backend/internal/platform/storage"
+	"github.com/kudosay-platform/backend/internal/privacy"
+	"github.com/kudosay-platform/backend/internal/reviews"
+	"github.com/kudosay-platform/backend/migrations"
 )
 
 func main() {

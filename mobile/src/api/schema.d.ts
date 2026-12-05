@@ -3955,7 +3955,7 @@ export interface paths {
                          *         "platform": "android",
                          *         "minimum_supported": "1.2.0",
                          *         "latest": "1.10.0",
-                         *         "store_url": "https://play.google.com/store/apps/details?id=et.adera",
+                         *         "store_url": "https://play.google.com/store/apps/details?id=et.kudosay",
                          *         "update_required": false,
                          *         "update_available": true
                          *       }

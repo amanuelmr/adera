@@ -1,4 +1,4 @@
-// Package pages is Adera's thin server-rendered web layer
+// Package pages is Kudosay's thin server-rendered web layer
 // (docs/mobile-plan.md §1): target profiles, review permalinks, and the
 // Trust Center, so a link shared on Telegram lands somewhere readable
 // without the app; plus a home page, category pages and a sitemap, so the
@@ -25,12 +25,12 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adera-platform/backend/internal/categories"
-	"github.com/adera-platform/backend/internal/platform/web"
-	"github.com/adera-platform/backend/internal/ratings"
-	"github.com/adera-platform/backend/internal/reviews"
-	"github.com/adera-platform/backend/internal/targets"
-	"github.com/adera-platform/backend/internal/users"
+	"github.com/kudosay-platform/backend/internal/categories"
+	"github.com/kudosay-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/ratings"
+	"github.com/kudosay-platform/backend/internal/reviews"
+	"github.com/kudosay-platform/backend/internal/targets"
+	"github.com/kudosay-platform/backend/internal/users"
 )
 
 //go:embed templates/*.html
@@ -41,7 +41,7 @@ var staticFS embed.FS
 
 const (
 	reviewsPerPage = 20
-	bannerCookie   = "adera_banner"
+	bannerCookie   = "kudosay_banner"
 )
 
 // Dependencies are the read methods the pages reuse from the API modules,
@@ -576,7 +576,7 @@ func (h *Handler) render(w http.ResponseWriter, r *http.Request, name string, st
 // ---- helpers ----
 
 func appLink(slug string) template.URL {
-	return template.URL("adera://target/" + url.PathEscape(slug)) //nolint:gosec // fixed scheme, escaped server-generated slug
+	return template.URL("kudosay://target/" + url.PathEscape(slug)) //nolint:gosec // fixed scheme, escaped server-generated slug
 }
 
 func stars(n int) string {

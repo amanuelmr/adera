@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
-  title: Adera API
+  title: Kudosay API
   version: 1.0.0
   description: |
-    Trusted Ethiopian review platform backend (አደራ — "balance").
+    Trusted Ethiopian review platform backend.
 
     ## Conventions
     - All endpoints live under `/api/v1`. Requests and responses are JSON (UTF-8);
@@ -1927,7 +1927,7 @@ paths:
                   platform: android
                   minimum_supported: "1.2.0"
                   latest: "1.10.0"
-                  store_url: "https://play.google.com/store/apps/details?id=et.adera"
+                  store_url: "https://play.google.com/store/apps/details?id=et.kudosay"
                   update_required: false
                   update_available: true
         '422': {$ref: '#/components/responses/ValidationError'}

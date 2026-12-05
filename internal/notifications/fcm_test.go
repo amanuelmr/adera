@@ -48,8 +48,8 @@ func testCredentials(t *testing.T) []byte {
 
 	raw, err := json.Marshal(map[string]string{
 		"type":         "service_account",
-		"project_id":   "adera-test",
-		"client_email": "pusher@adera-test.iam.gserviceaccount.com",
+		"project_id":   "kudosay-test",
+		"client_email": "pusher@kudosay-test.iam.gserviceaccount.com",
 		"private_key":  string(keyPEM),
 		"token_uri":    "https://oauth2.googleapis.com/token",
 	})
@@ -140,7 +140,7 @@ func TestNewFCMProviderValidation(t *testing.T) {
 	t.Run("accepts a service account key", func(t *testing.T) {
 		p, err := NewFCMProvider(testCredentials(t), &fakeRegistry{}, time.Second)
 		require.NoError(t, err)
-		assert.Equal(t, "adera-test", p.ProjectID())
+		assert.Equal(t, "kudosay-test", p.ProjectID())
 	})
 }
 

@@ -7,12 +7,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/ratings"
-	"github.com/adera-platform/backend/internal/targets"
+	"github.com/kudosay-platform/backend/internal/ratings"
+	"github.com/kudosay-platform/backend/internal/targets"
 )
 
 func TestStructuredDataOnlyClaimsAShownRating(t *testing.T) {
-	h, _ := newTestHandler(t, Config{BaseURL: "https://adera.example"})
+	h, _ := newTestHandler(t, Config{BaseURL: "https://kudosay.example"})
 	avg := 4.27
 	place := targets.Target{Name: "Tomoca", Slug: "tomoca", AddressText: "Piassa, Addis Ababa", Phone: "+251111234567"}
 	stats := ratings.TargetStats{ReviewCount: 12, Average: &avg}
@@ -24,7 +24,7 @@ func TestStructuredDataOnlyClaimsAShownRating(t *testing.T) {
 	require.NoError(t, json.Unmarshal(raw, &got))
 	assert.Equal(t, "https://schema.org", got["@context"])
 	assert.Equal(t, "LocalBusiness", got["@type"])
-	assert.Equal(t, "https://adera.example/t/tomoca", got["url"])
+	assert.Equal(t, "https://kudosay.example/t/tomoca", got["url"])
 	assert.Equal(t, map[string]any{"@type": "PostalAddress", "streetAddress": "Piassa, Addis Ababa", "addressCountry": "ET"}, got["address"])
 	assert.Equal(t, map[string]any{
 		"@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": float64(12), "bestRating": float64(5), "worstRating": float64(1),

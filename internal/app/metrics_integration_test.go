@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/config"
 )
 
 // The scrape token isn't a user token, so /metrics must be checked before
@@ -34,7 +34,7 @@ func TestMetricsScrapeToken(t *testing.T) {
 	assert.Equal(t, http.StatusUnauthorized, status)
 	status, body := scrape("Bearer " + token)
 	require.Equal(t, http.StatusOK, status)
-	assert.Contains(t, body, "adera_http_requests_total")
+	assert.Contains(t, body, "kudosay_http_requests_total")
 }
 
 func TestProductionHeadersAndClosedMetrics(t *testing.T) {

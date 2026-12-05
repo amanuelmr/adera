@@ -46,7 +46,7 @@
     "haveAccount": "Already have an account? Sign in",
     "acceptPrivacy": "I have read and accept the privacy notice",
     "readPrivacy": "Read the privacy notice",
-    "privacyUnavailable": "Couldn’t reach Adera to load the privacy notice. Check your connection and try again.",
+    "privacyUnavailable": "Couldn’t reach Kudosay to load the privacy notice. Check your connection and try again.",
     "createAccountTitle": "Create your account",
     "name": "Name",
     "email": "Email",
@@ -130,7 +130,7 @@
   },
   "updateRequired": {
     "title": "Update required",
-    "body": "This version of Adera is no longer supported. Update to keep using the app.",
+    "body": "This version of Kudosay is no longer supported. Update to keep using the app.",
     "checkStore": "Please check the Play Store for the latest version."
   },
   "settings": {
@@ -162,7 +162,7 @@
     "idleBody": "See what’s good nearby.",
     "show": "Show places near you",
     "deniedBody": "Location access was denied — allow it to see what’s nearby.",
-    "blockedBody": "Location is turned off for Adera. Turn it on in Settings to see what’s nearby.",
+    "blockedBody": "Location is turned off for Kudosay. Turn it on in Settings to see what’s nearby.",
     "errorBody": "Couldn't get your location. Check that location is on and try again.",
     "openSettings": "Open settings",
     "empty": "Nothing nearby yet.",
@@ -298,7 +298,7 @@
     "emailVerified": "✓ Email verified",
     "yourReviews": "Your reviews",
     "noReviews": "You haven't written any reviews yet.",
-    "privacyPrompt": "Please read Adera's privacy notice, which describes what it does with your data, and accept it.",
+    "privacyPrompt": "Please read Kudosay's privacy notice, which describes what it does with your data, and accept it.",
     "privacyAccept": "I accept"
   },
   "sessions": {
@@ -430,10 +430,10 @@
   },
   "share": {
     "thisPlace": "This place",
-    "targetRated": "{{name}} — {{rating}}★ on Adera",
-    "target": "{{name}} on Adera",
-    "reviewRated": "\"{{quote}}\" — {{rating}}★ review of {{name}} on Adera",
-    "review": "\"{{quote}}\" — review of {{name}} on Adera"
+    "targetRated": "{{name}} — {{rating}}★ on Kudosay",
+    "target": "{{name}} on Kudosay",
+    "reviewRated": "\"{{quote}}\" — {{rating}}★ review of {{name}} on Kudosay",
+    "review": "\"{{quote}}\" — review of {{name}} on Kudosay"
   },
   "sync": {
     "pending_one": "{{count}} item waiting to send — we'll keep retrying.",
@@ -468,12 +468,12 @@
   },
   "data": {
     "noticeTitle": "Privacy notice",
-    "noticeBody": "What Adera collects about you, why, who else handles it, and how long it is kept.",
+    "noticeBody": "What Kudosay collects about you, why, who else handles it, and how long it is kept.",
     "readNotice": "Read the privacy notice",
     "exportHeading": "Download my data",
-    "exportBody": "Everything Adera holds about you, in one file you can save or send. Links to your photos and receipts in it work for an hour.",
+    "exportBody": "Everything Kudosay holds about you, in one file you can save or send. Links to your photos and receipts in it work for an hour.",
     "export": "Download my data",
-    "exportTitle": "Your Adera data",
+    "exportTitle": "Your Kudosay data",
     "deleteHeading": "Delete account",
     "deleteBody": "You will be signed out on every device straight away, and your account is erased 7 days later. Signing in before then cancels it. Your name, email, password, photos and receipts are deleted. Your reviews stay, shown as by a former member; remove any you want gone first.",
     "delete": "Delete account",

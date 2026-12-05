@@ -3,6 +3,6 @@
 // at least one npm package (flatted) ships a stray .go file that would
 // otherwise be silently picked up by go build/vet/golangci-lint at the repo
 // root, purely as an accident of an unrelated JS dependency.
-module adera/mobile-boundary
+module kudosay/mobile-boundary
 
 go 1.26

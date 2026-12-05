@@ -7,7 +7,7 @@ import { deletePersistedPhoto } from './photos';
 import { createReview, invalidateReviewCaches, uploadPhotos } from './queries';
 import type { ReviewFormState } from './types';
 
-const STORAGE_KEY = 'adera.offline-queue.v1';
+const STORAGE_KEY = 'kudosay.offline-queue.v1';
 
 export type ReviewSubmissionJob = {
   type: 'review-submission';

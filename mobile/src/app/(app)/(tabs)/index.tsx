@@ -37,7 +37,7 @@ export default function DiscoverScreen() {
               <Image source={APP_ICON} style={styles.logo} accessible={false} />
               <View style={styles.brandText}>
                 <ThemedText type="title" accessibilityRole="header">
-                  አደራ
+                  Kudosay
                 </ThemedText>
                 <ThemedText type="small" themeColor="textSecondary">
                   {t('discover.tagline')}

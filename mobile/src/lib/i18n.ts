@@ -14,7 +14,7 @@ import en from './locales/en.json';
 export const SUPPORTED_LANGUAGES = ['en', 'am'] as const;
 export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
-const STORAGE_KEY = 'adera.locale';
+const STORAGE_KEY = 'kudosay.locale';
 
 function isSupported(code: string | null | undefined): code is AppLanguage {
   return !!code && (SUPPORTED_LANGUAGES as readonly string[]).includes(code);

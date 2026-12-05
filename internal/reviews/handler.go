@@ -7,8 +7,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adera-platform/backend/internal/platform/ratelimit"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/ratelimit"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Handler serves review endpoints.

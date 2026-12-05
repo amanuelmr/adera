@@ -26,7 +26,7 @@ type TokenManager struct {
 }
 
 func NewTokenManager(secret string, ttl time.Duration) *TokenManager {
-	return &TokenManager{secret: []byte(secret), ttl: ttl, issuer: "adera-api"}
+	return &TokenManager{secret: []byte(secret), ttl: ttl, issuer: "kudosay-api"}
 }
 
 // AccessTokenTTL exposes the configured lifetime for response bodies.

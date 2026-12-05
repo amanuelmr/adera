@@ -3,7 +3,7 @@
 # against docs/frontend-handoff.md §5. CI runs this exact script; run it
 # locally the same way:
 #
-#   DATABASE_URL=postgres://adera:adera@localhost:55432/lhci_check?sslmode=disable \
+#   DATABASE_URL=postgres://kudosay:kudosay@localhost:55432/lhci_check?sslmode=disable \
 #     scripts/lighthouse.sh
 #
 # DATABASE_URL must point at a database this script may migrate and seed —
@@ -25,8 +25,8 @@ LHCI_VERSION="0.15.1"
 cd "$(dirname "$0")/.."
 
 export APP_ENV=development HTTP_ADDR=":${PORT}" STORAGE_ENABLED=false LOG_LEVEL=warn
-go build -o "${TMPDIR:-/tmp}/adera-lhci-api" ./cmd/api
-API="${TMPDIR:-/tmp}/adera-lhci-api"
+go build -o "${TMPDIR:-/tmp}/kudosay-lhci-api" ./cmd/api
+API="${TMPDIR:-/tmp}/kudosay-lhci-api"
 
 "$API" seed
 

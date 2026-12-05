@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/users"
+	"github.com/kudosay-platform/backend/internal/users"
 )
 
 func TestAuthLifecycle(t *testing.T) {

@@ -54,6 +54,6 @@ it('drops drafts older than two weeks, with their photos', async () => {
 });
 
 it('ignores an unreadable draft instead of blocking the form', async () => {
-  mockDisk.set('adera.review-draft.v1:user-1:place-1', '{broken');
+  mockDisk.set('kudosay.review-draft.v1:user-1:place-1', '{broken');
   expect(await drafts.loadDraft('user-1', 'place-1')).toBeUndefined();
 });

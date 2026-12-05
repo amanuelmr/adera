@@ -1,6 +1,6 @@
 # Market Research: Ethiopian Review / Directory / E-commerce Landscape
 
-**Project:** Adera — trusted review platform backend for Addis Ababa
+**Project:** Kudosay — trusted review platform backend for Addis Ababa
 **Date of research:** 2026-07-18
 **Method:** Web search + page fetches (18 queries/fetches). All observations are dated 2026-07-18. Where a platform could not be verified or appears inactive, this is stated explicitly rather than inferred.
 
@@ -25,7 +25,7 @@ Adjacent name-collision platforms found (useful comparables):
   **Adopt:** in-venue review capture (QR/NFC → "visited" signal) is a genuinely strong verification idea for a low-trust market; design the backend to support proof-of-visit review flags from day one.
   **Avoid:** shipping a web app so JS-dependent that it is uncrawlable/unindexable — Ethio Review's own homepage renders as an empty title to bots, which kills SEO in a market where discovery is everything.
 - **Yegna Review** — https://www.yegnareview.com/ — accessed 2026-07-18. Bills itself "Ethiopia's first modern review platform." Fetch returned essentially only the page title (again a client-rendered SPA); no visible review counts, categories, or language options could be extracted. Appears early-stage/thin.
-  **Adopt:** the positioning language ("trusted review community for local recommendations") confirms the market narrative Adera is betting on.
+  **Adopt:** the positioning language ("trusted review community for local recommendations") confirms the market narrative Kudosay is betting on.
   **Avoid:** launching city-wide with near-zero content; an empty review platform is the norm here and is why none has won.
 
 ---
@@ -35,7 +35,7 @@ Adjacent name-collision platforms found (useful comparables):
 - **Source:** Hulunem — https://hulunem.com/ (direct fetch blocked with HTTP 403; details from search summaries of hulunem.com, /about-us/, /pricing/, /frequently-asked-questions/) — accessed 2026-07-18.
 - **Observation:** The most complete directory incumbent found. Features: business listings (restaurants, hotels, services, events, retail), customer reviews and ratings, curated city guides, **English and Amharic**, free listing tier plus paid Growth/Pro tiers. Review policy: **no anonymous reviews, moderated content, business owners get response tools**. Pricing details: free plan = profile, map, 5 images, reviews, 3 category tags, message leads at 100 Birr/message; Growth = better ranking, 10 images, unlimited leads, social promotion; Pro = top search priority, homepage banner, custom design, plus a free 1-page business website with hosting. Verification stance: "prefer 1,000 verified listings over 10,000 outdated ones"; verified badge is bundled with **premium plans**. Hulunem has expanded sideways into markets data (markets.hulunem.com), tenders (tenders.hulunem.com), and a membership product (atenu.hulunem.com) — signs of a directory monetizing breadth rather than review depth. No evidence found of high review density; its listing pages for delivery apps (e.g., https://hulunem.com/place/ethiopia/addis-ababa/addis-ababa/zmall-delivery/) rank in search but no review volume was observable.
 - **Adopt:** English+Amharic parity as a launch requirement; named (non-anonymous) reviews with moderation; business-owner response tooling; freemium listing model as a proven local monetization pattern.
-- **Avoid:** (a) selling the "verified" badge as a paid feature — verification-for-pay undermines the trust promise Adera is built on; (b) breadth-first sprawl (tenders, forex, guides) before review density exists; (c) blocking crawlers/fetchers so aggressively that third parties and AI assistants cannot read your pages (Hulunem 403s generic fetches).
+- **Avoid:** (a) selling the "verified" badge as a paid feature — verification-for-pay undermines the trust promise Kudosay is built on; (b) breadth-first sprawl (tenders, forex, guides) before review density exists; (c) blocking crawlers/fetchers so aggressively that third parties and AI assistants cannot read your pages (Hulunem 403s generic fetches).
 
 ---
 
@@ -171,7 +171,7 @@ Adjacent name-collision platforms found (useful comparables):
   - Salon/no-show economy — no direct reporting found on salon no-shows specifically (honest gap). Related: Addis salons book via Telegram/WhatsApp/phone (https://ajmenssalon.et/); a nascent salon-digitalization niche exists (https://www.digitalworldnetworks.com/addisababadigitalsalon), implying appointment reliability is unmanaged by software today.
   - E-commerce law — Electronic Transaction Proclamation No. 1205/2020 grants cancellation/refund rights and platform-operator obligations, but enforcement is missing: "law exists, compliance does not" — https://www.thereporterethiopia.com/51498/ and https://www.abyssinialaw.com/blog/legal-aspects-of-electronic-commerce-the-case-in-ethiopia
 - **Observation:** trust failure is multi-category (goods authenticity, service reliability, delivery integrity, payment fraud) and legal recourse is theoretical. Reputation is the only enforcement mechanism realistically available to consumers.
-- **Adopt:** category-specific review dimensions (electronics: authenticity/warranty; salons: appointment kept; delivery/sellers: refund handling — all implemented as seeded criteria); position Adera as the reputational enforcement layer the proclamation lacks.
+- **Adopt:** category-specific review dimensions (electronics: authenticity/warranty; salons: appointment kept; delivery/sellers: refund handling — all implemented as seeded criteria); position Kudosay as the reputational enforcement layer the proclamation lacks.
 - **Avoid:** promising dispute *resolution* (legal exposure, operational burden) — provide dispute *records* instead.
 
 ---
@@ -189,7 +189,7 @@ Adjacent name-collision platforms found (useful comparables):
 | Delivery apps | Captive, non-public | Order-based (captive) | Partial | No | No | No |
 | TikTok creators | High engagement, unstructured | None; paid hype normal | Yes (native) | Via comments | Menu-item level, informally | Is the problem |
 
-No incumbent combines: verified experiences + Amharic-first + resident categories + public business accountability + structured social-hype linkage. That is Adera's opening.
+No incumbent combines: verified experiences + Amharic-first + resident categories + public business accountability + structured social-hype linkage. That is Kudosay's opening.
 
 ---
 

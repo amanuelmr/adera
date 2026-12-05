@@ -10,8 +10,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/testdb"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/testdb"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 func TestSlugify(t *testing.T) {

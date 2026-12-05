@@ -1,6 +1,6 @@
 # Rating Aggregation & Ranking
 
-This document is the authoritative reference for every number Adera shows
+This document is the authoritative reference for every number Kudosay shows
 about a target. The displayed **raw average is never altered**; ranking uses a
 separate, documented score.
 

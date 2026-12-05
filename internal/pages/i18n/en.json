@@ -1,14 +1,14 @@
 {
-  "siteName": "Adera",
+  "siteName": "Kudosay",
   "tagline": "Honest reviews of places in Ethiopia",
   "langSwitch": "አማርኛ",
   "banner": {
-    "text": "Write reviews, vote, and get updates in the Adera app.",
+    "text": "Write reviews, vote, and get updates in the Kudosay app.",
     "install": "Get the app",
     "dismiss": "Not now"
   },
   "footer": {
-    "trust": "How Adera works",
+    "trust": "How Kudosay works",
     "openApp": "Open in the app",
     "privacy": "Privacy"
   },
@@ -60,11 +60,11 @@
   "notFound": {
     "title": "Not found",
     "body": "This page doesn't exist, or it was removed.",
-    "home": "How Adera works"
+    "home": "How Kudosay works"
   },
   "trust": {
-    "title": "How Adera works",
-    "intro": "Adera is built so that reviews can be trusted — by readers, reviewers, and businesses alike. This page explains the rules every review and rating follows.",
+    "title": "How Kudosay works",
+    "intro": "Kudosay is built so that reviews can be trusted — by readers, reviewers, and businesses alike. This page explains the rules every review and rating follows.",
     "sections": [
       {
         "title": "The rating you see is never adjusted",
@@ -143,7 +143,7 @@
   },
   "privacy": {
     "title": "Privacy notice",
-    "intro": "What Adera collects about you, why, who else sees it, how long it is kept, and how to get a copy or have it erased. It describes what the service actually does today.",
+    "intro": "What Kudosay collects about you, why, who else sees it, how long it is kept, and how to get a copy or have it erased. It describes what the service actually does today.",
     "updated": "Last updated {{date}}.",
     "contact": "Questions or requests about your data: {{email}}.",
     "contactInApp": "To see or erase your data, use Account in the app: “Download my data” and “Delete account”.",
@@ -177,7 +177,7 @@
       {
         "title": "Who else handles it",
         "paragraphs": [
-          "We use a small number of service providers to run Adera: our hosting and database providers (Render and Neon, with servers in Frankfurt, Germany), an email service to send sign-in and verification codes, and Google Firebase to deliver notifications to Android phones. They process data only to provide those services to us.",
+          "We use a small number of service providers to run Kudosay: our hosting and database providers (Render and Neon, with servers in Frankfurt, Germany), an email service to send sign-in and verification codes, and Google Firebase to deliver notifications to Android phones. They process data only to provide those services to us.",
           "This means your data is stored and processed outside Ethiopia, in the European Union."
         ]
       },
@@ -201,7 +201,7 @@
       {
         "title": "Security",
         "paragraphs": [
-          "Connections to Adera are encrypted, passwords and codes are stored only as hashes, and receipts are kept in private storage. If a breach puts your data at risk, we will tell you and the authority as the law requires."
+          "Connections to Kudosay are encrypted, passwords and codes are stored only as hashes, and receipts are kept in private storage. If a breach puts your data at risk, we will tell you and the authority as the law requires."
         ]
       },
       {

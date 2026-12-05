@@ -9,9 +9,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/config"
-	"github.com/adera-platform/backend/internal/platform/security"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/security"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Writing a phone number another way is the same account, so it must not

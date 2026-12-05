@@ -13,7 +13,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/notifications"
+	"github.com/kudosay-platform/backend/internal/notifications"
 )
 
 // recordingProvider records delivered events, or fails every send when told to.

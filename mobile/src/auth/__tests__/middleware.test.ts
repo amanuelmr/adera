@@ -72,8 +72,8 @@ async function withTimeout<T>(promise: Promise<T>, ms = 2000): Promise<T> {
 
 beforeEach(() => {
   mockStore.clear();
-  mockStore.set('adera.access_token', 'old-access');
-  mockStore.set('adera.refresh_token', 'old-refresh');
+  mockStore.set('kudosay.access_token', 'old-access');
+  mockStore.set('kudosay.refresh_token', 'old-refresh');
   calls.length = 0;
 });
 
@@ -86,7 +86,7 @@ it('signs out without deadlocking when the refresh token is dead', async () => {
 
   expect(result.response.status).toBe(401);
   expect(signOut).toHaveBeenCalledTimes(1);
-  expect(mockStore.has('adera.refresh_token')).toBe(false);
+  expect(mockStore.has('kudosay.refresh_token')).toBe(false);
   expect(calls.filter((c) => c.path === '/api/v1/auth/refresh')).toHaveLength(1);
 });
 
@@ -102,7 +102,7 @@ it('keeps the session when refresh fails transiently (5xx / 429)', async () => {
 
   expect(result.response.status).toBe(401);
   expect(signOut).not.toHaveBeenCalled();
-  expect(mockStore.get('adera.refresh_token')).toBe('old-refresh');
+  expect(mockStore.get('kudosay.refresh_token')).toBe('old-refresh');
 });
 
 it('refreshes once for concurrent 401s and retries each with the new token', async () => {
@@ -121,5 +121,5 @@ it('refreshes once for concurrent 401s and retries each with the new token', asy
 
   expect(results.map((r) => r.response.status)).toEqual([200, 200]);
   expect(calls.filter((c) => c.path === '/api/v1/auth/refresh')).toHaveLength(1);
-  expect(mockStore.get('adera.refresh_token')).toBe('new-refresh');
+  expect(mockStore.get('kudosay.refresh_token')).toBe('new-refresh');
 });

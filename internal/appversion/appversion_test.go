@@ -60,7 +60,7 @@ func testPolicy() Policy {
 		Android: Gate{
 			MinimumSupported: "1.2.0",
 			Latest:           "1.10.0",
-			StoreURL:         "https://play.google.com/store/apps/details?id=et.adera",
+			StoreURL:         "https://play.google.com/store/apps/details?id=et.kudosay",
 		},
 	}
 }

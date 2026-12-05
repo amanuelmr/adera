@@ -1,4 +1,4 @@
-module github.com/adera-platform/backend
+module github.com/kudosay-platform/backend
 
 go 1.26.1
 

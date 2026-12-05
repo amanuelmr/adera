@@ -9,8 +9,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/adera-platform/backend/internal/platform/ratelimit"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/ratelimit"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Place submissions land in the moderation queue; past the per-account

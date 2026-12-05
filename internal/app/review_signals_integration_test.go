@@ -8,9 +8,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/config"
-	"github.com/adera-platform/backend/internal/platform/web"
-	"github.com/adera-platform/backend/internal/reviews"
+	"github.com/kudosay-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/reviews"
 )
 
 // reviewFrom posts a review as if sent from the given address and app install.

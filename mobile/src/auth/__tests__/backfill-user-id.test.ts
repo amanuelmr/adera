@@ -19,15 +19,15 @@ const { backfillCurrentUserId } = require('../context') as typeof import('../con
 
 beforeEach(() => {
   mockStore.clear();
-  mockStore.set('adera.access_token', 'access');
-  mockStore.set('adera.refresh_token', 'refresh');
+  mockStore.set('kudosay.access_token', 'access');
+  mockStore.set('kudosay.refresh_token', 'refresh');
 });
 
 it('stores the user id for a session created before it was saved', async () => {
   mockFetch = () =>
     new Response(JSON.stringify({ data: { id: 'user-42' } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
   await backfillCurrentUserId();
-  expect(mockStore.get('adera.user_id')).toBe('user-42');
+  expect(mockStore.get('kudosay.user_id')).toBe('user-42');
 });
 
 it('leaves it for the next launch when offline', async () => {
@@ -35,5 +35,5 @@ it('leaves it for the next launch when offline', async () => {
     throw new TypeError('Network request failed');
   };
   await expect(backfillCurrentUserId()).resolves.toBeUndefined();
-  expect(mockStore.has('adera.user_id')).toBe(false);
+  expect(mockStore.has('kudosay.user_id')).toBe(false);
 });

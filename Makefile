@@ -33,6 +33,6 @@ lint: ## requires golangci-lint (https://golangci-lint.run)
 	golangci-lint run
 
 docker-build:
-	docker build -t adera-api:local .
+	docker build -t kudosay-api:local .
 
 check: vet test test-race vuln ## everything CI runs

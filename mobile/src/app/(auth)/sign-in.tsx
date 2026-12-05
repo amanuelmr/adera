@@ -38,7 +38,7 @@ export default function LoginScreen() {
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <ThemedText type="title">አደራ</ThemedText>
+          <ThemedText type="title">Kudosay</ThemedText>
           <ThemedText type="subtitle" themeColor="textSecondary" style={styles.subtitle}>
             {t('auth.signInTitle')}
           </ThemedText>

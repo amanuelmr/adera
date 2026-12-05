@@ -3,7 +3,7 @@ package privacy
 import (
 	"net/http"
 
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 type Handler struct {
@@ -29,7 +29,7 @@ func (h *Handler) export(w http.ResponseWriter, r *http.Request) {
 		web.RespondError(w, r, err)
 		return
 	}
-	w.Header().Set("Content-Disposition", `attachment; filename="adera-data-export.json"`)
+	w.Header().Set("Content-Disposition", `attachment; filename="kudosay-data-export.json"`)
 	web.Respond(w, http.StatusOK, export)
 }
 

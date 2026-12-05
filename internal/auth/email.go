@@ -160,18 +160,18 @@ func (p EmailProvider) deliver(ctx context.Context, to string, msg []byte) error
 // codeSubjects and codeBodies hold the message text per OTP purpose. Copy is
 // bilingual because a reader's language is not known at delivery time.
 var codeSubjects = map[string]string{
-	"email_verify":   "የአደራ ማረጋገጫ ኮድ / Adera verification code",
-	"password_reset": "የይለፍ ቃል ዳግም ማስጀመሪያ ኮድ / Adera password reset code",
+	"email_verify":   "የKudosay ማረጋገጫ ኮድ / Kudosay verification code",
+	"password_reset": "የይለፍ ቃል ዳግም ማስጀመሪያ ኮድ / Kudosay password reset code",
 }
 
 var codeBodies = map[string]string{
-	"email_verify": "የአደራ ማረጋገጫ ኮድዎ: %s\n" +
+	"email_verify": "የKudosay ማረጋገጫ ኮድዎ: %s\n" +
 		"ኮዱ በ%d ደቂቃ ውስጥ ጊዜው ያበቃል። ይህንን ካልጠየቁ ይህን መልእክት ችላ ይበሉ።\n\n" +
-		"Your Adera verification code is: %s\n" +
+		"Your Kudosay verification code is: %s\n" +
 		"It expires in %d minutes. If you did not request it, you can ignore this email.\n",
 	"password_reset": "የይለፍ ቃል ዳግም ለማስጀመር ኮድዎ: %s\n" +
 		"ኮዱ በ%d ደቂቃ ውስጥ ጊዜው ያበቃል። ይህንን ካልጠየቁ የይለፍ ቃልዎ አልተቀየረም።\n\n" +
-		"Your Adera password reset code is: %s\n" +
+		"Your Kudosay password reset code is: %s\n" +
 		"It expires in %d minutes. If you did not request it, your password has not changed.\n",
 }
 

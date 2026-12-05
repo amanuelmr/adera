@@ -40,7 +40,7 @@ func TestMetricsEndpoint(t *testing.T) {
 	assert.Equal(t, http.StatusUnauthorized, call(guarded, "GET", "/metrics", "Authorization", token).Code, "scheme required")
 	rec = call(guarded, "GET", "/metrics", "Authorization", "Bearer "+token)
 	assert.Equal(t, http.StatusOK, rec.Code)
-	assert.Contains(t, rec.Body.String(), "adera_http_requests_in_flight")
+	assert.Contains(t, rec.Body.String(), "kudosay_http_requests_in_flight")
 	assert.Equal(t, http.StatusTeapot, call(guarded, "GET", "/health").Code, "other paths pass through")
 	assert.Equal(t, http.StatusTeapot, call(guarded, "POST", "/metrics").Code, "other methods are the router's business")
 

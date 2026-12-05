@@ -5,7 +5,7 @@ import (
 	"encoding/base64"
 	"net/http"
 
-	apidocs "github.com/adera-platform/backend/api"
+	apidocs "github.com/kudosay-platform/backend/api"
 )
 
 // Swagger UI comes from unpkg at an exact version, and the browser checks
@@ -37,7 +37,7 @@ var swaggerHTML = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adera API Docs</title>
+  <title>Kudosay API Docs</title>
   <link rel="stylesheet" href="` + swaggerBase + `swagger-ui.css" integrity="` + swaggerCSSSRI + `" crossorigin="anonymous">
   <style>
     body { margin: 0; background: #fff; }

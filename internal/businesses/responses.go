@@ -11,8 +11,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/adera-platform/backend/internal/platform/database"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/database"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // reviewBusiness resolves the business owning the target a review is about.
