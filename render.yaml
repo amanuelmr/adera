@@ -1,4 +1,4 @@
-# Render Blueprint — deploys the Adera API as a free Docker web service.
+# Render Blueprint — deploys the Kudosay API as a free Docker web service.
 #
 # Postgres is NOT defined here: Render's own free database expires, so
 # DATABASE_URL points at an external Neon instance instead (set in the

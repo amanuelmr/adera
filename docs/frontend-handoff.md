@@ -1,6 +1,6 @@
 # Frontend Handoff — UX Research & Recommendations
 
-**Adera · Ethiopian trusted review platform · prepared 2026-07-17.**
+**Kudosay · Ethiopian trusted review platform · prepared 2026-07-17.**
 Backend-only phase is complete; this document gives the next (frontend) phase its direction. No frontend code exists or should be inferred to exist.
 
 The "API mapping" column/section references implemented endpoints; see `api/openapi.yaml` for schemas.

@@ -64,7 +64,7 @@ func TestWebPages(t *testing.T) {
 		assert.Contains(t, body, "Best macchiato in Piassa")
 		assert.Contains(t, body, "Received a discount for this review", "moderation policy §6 labels")
 		assert.Contains(t, body, `href="/r/`+five+`"`, "each review links to its permalink")
-		assert.Contains(t, body, "adera://target/"+slug)
+		assert.Contains(t, body, "kudosay://target/"+slug)
 
 		// Size budget (docs/frontend-handoff.md §5): tiny next to 300 KB.
 		assert.Less(t, len(body), 40<<10)

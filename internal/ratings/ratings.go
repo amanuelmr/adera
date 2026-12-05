@@ -16,7 +16,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Windows and sample rules.

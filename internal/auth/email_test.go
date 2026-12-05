@@ -19,8 +19,8 @@ func testSMTPOptions(addr string) SMTPOptions {
 	return SMTPOptions{
 		Host:           host,
 		Port:           p,
-		FromAddress:    "no-reply@adera.example.com",
-		FromName:       "Adera",
+		FromAddress:    "no-reply@kudosay.example.com",
+		FromName:       "Kudosay",
 		AllowPlaintext: true,
 		Timeout:        5 * time.Second,
 	}
@@ -128,20 +128,20 @@ func TestEmailProviderRejectsPhoneChannel(t *testing.T) {
 func TestBuildCodeMessage(t *testing.T) {
 	for _, purpose := range []string{"email_verify", "password_reset"} {
 		t.Run(purpose, func(t *testing.T) {
-			msg, err := buildCodeMessage("Adera", "no-reply@adera.example.com", "abebe@example.com", purpose, "483920")
+			msg, err := buildCodeMessage("Kudosay", "no-reply@kudosay.example.com", "abebe@example.com", purpose, "483920")
 			require.NoError(t, err)
 
 			text := string(msg)
 			headers, encoded, found := strings.Cut(text, "\r\n\r\n")
 			require.True(t, found, "headers must be separated from the body by a blank line")
 
-			assert.Contains(t, headers, `From: "Adera" <no-reply@adera.example.com>`)
+			assert.Contains(t, headers, `From: "Kudosay" <no-reply@kudosay.example.com>`)
 			assert.Contains(t, headers, "To: abebe@example.com")
 			assert.Contains(t, headers, `Content-Type: text/plain; charset="UTF-8"`)
 			assert.Contains(t, headers, "Auto-Submitted: auto-generated")
 			// Amharic in the subject must be RFC 2047 encoded, never raw.
 			assert.Contains(t, headers, "Subject: =?UTF-8?b?")
-			assert.NotContains(t, headers, "የአደራ")
+			assert.NotContains(t, headers, "ማረጋገጫ")
 
 			// Encoded words are folded onto continuation lines. The bound is
 			// RFC 5322's hard 998-character limit: the stdlib encoder sizes
@@ -178,14 +178,14 @@ func TestBuildCodeMessageRejectsBadRecipients(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			_, err := buildCodeMessage("Adera", "no-reply@adera.example.com", tt.to, "email_verify", "483920")
+			_, err := buildCodeMessage("Kudosay", "no-reply@kudosay.example.com", tt.to, "email_verify", "483920")
 			assert.Error(t, err)
 		})
 	}
 }
 
 func TestBuildCodeMessageUnknownPurpose(t *testing.T) {
-	_, err := buildCodeMessage("Adera", "no-reply@adera.example.com", "abebe@example.com", "phone_verify", "483920")
+	_, err := buildCodeMessage("Kudosay", "no-reply@kudosay.example.com", "abebe@example.com", "phone_verify", "483920")
 
 	assert.ErrorContains(t, err, "no email template")
 }

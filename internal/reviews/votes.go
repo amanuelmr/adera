@@ -8,7 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Vote marks a published review as helpful. Idempotent: voting twice is a

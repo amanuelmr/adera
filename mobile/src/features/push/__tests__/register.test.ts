@@ -16,7 +16,7 @@ import { register, unregisterCurrentDevice } from '../register';
 beforeEach(async () => {
   await unregisterCurrentDevice(); // forget the previous test's in-memory token
   mockStore.clear();
-  mockStore.set('adera.user_id', 'user-1');
+  mockStore.set('kudosay.user_id', 'user-1');
   jest.clearAllMocks();
 });
 
@@ -28,7 +28,7 @@ it('registers a token once per account, not on every launch', async () => {
   await register('android', 'token-b'); // the OS rotated the token
   expect(registerDeviceToken).toHaveBeenCalledTimes(2);
 
-  mockStore.set('adera.user_id', 'user-2'); // someone else signed in
+  mockStore.set('kudosay.user_id', 'user-2'); // someone else signed in
   await register('android', 'token-b');
   expect(registerDeviceToken).toHaveBeenCalledTimes(3);
 });
@@ -42,8 +42,8 @@ it('retries next time when registration failed', async () => {
 });
 
 it('can unregister after a restart, from the stored registration', async () => {
-  mockStore.set('adera.push_registration', JSON.stringify({ token: 'token-old', userId: 'user-1' }));
+  mockStore.set('kudosay.push_registration', JSON.stringify({ token: 'token-old', userId: 'user-1' }));
   await unregisterCurrentDevice();
   expect(unregisterDeviceToken).toHaveBeenCalledWith('token-old');
-  expect(mockStore.has('adera.push_registration')).toBe(false);
+  expect(mockStore.has('kudosay.push_registration')).toBe(false);
 });

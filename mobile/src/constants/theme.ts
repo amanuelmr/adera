@@ -1,5 +1,5 @@
 /**
- * Adera's design tokens: colours for light and dark, spacing, radii,
+ * Kudosay's design tokens: colours for light and dark, spacing, radii,
  * elevation and the type scale. Screens use these through useTheme() and
  * ThemedText rather than literal values.
  *

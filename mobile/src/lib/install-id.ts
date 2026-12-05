@@ -6,7 +6,7 @@ import * as SecureStore from 'expo-secure-store';
 // several accounts reviewing a place from one phone (docs/moderation-policy.md,
 // "Fraud signals"). Random rather than derived from the hardware, and kept
 // across sign-outs: it identifies the install, not the person.
-const STORAGE_KEY = 'adera.install-id';
+const STORAGE_KEY = 'kudosay.install-id';
 
 let cached: Promise<string | undefined> | undefined;
 

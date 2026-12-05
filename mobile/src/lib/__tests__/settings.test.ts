@@ -28,7 +28,7 @@ it('persists data saver across launches', async () => {
 });
 
 it('falls back to defaults when stored settings are corrupt', async () => {
-  mockDisk.set('adera.settings.v1', '{not json');
+  mockDisk.set('kudosay.settings.v1', '{not json');
   const settings = launch();
   await settings.loadSettings();
   expect(settings.getSettings().dataSaver).toBe(false);

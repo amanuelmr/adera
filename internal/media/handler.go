@@ -3,8 +3,8 @@ package media
 import (
 	"net/http"
 
-	"github.com/adera-platform/backend/internal/platform/ratelimit"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/ratelimit"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Handler serves upload endpoints.

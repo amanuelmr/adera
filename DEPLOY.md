@@ -1,4 +1,4 @@
-# Deploying Adera
+# Deploying Kudosay
 
 **Live:** https://adera.amanuel.work — also reachable at
 `adera-api-9cfb.onrender.com`.

@@ -16,10 +16,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/config"
-	"github.com/adera-platform/backend/internal/platform/storage"
-	"github.com/adera-platform/backend/internal/platform/testdb"
-	"github.com/adera-platform/backend/internal/users"
+	"github.com/kudosay-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/storage"
+	"github.com/kudosay-platform/backend/internal/platform/testdb"
+	"github.com/kudosay-platform/backend/internal/users"
 )
 
 // captureProvider records OTP codes so tests can complete verification flows.

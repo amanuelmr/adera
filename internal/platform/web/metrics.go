@@ -13,18 +13,18 @@ import (
 
 var (
 	httpRequestsTotal = promauto.NewCounterVec(prometheus.CounterOpts{
-		Name: "adera_http_requests_total",
+		Name: "kudosay_http_requests_total",
 		Help: "HTTP requests by route pattern, method, and status.",
 	}, []string{"pattern", "method", "status"})
 
 	httpRequestDuration = promauto.NewHistogramVec(prometheus.HistogramOpts{
-		Name:    "adera_http_request_duration_seconds",
+		Name:    "kudosay_http_request_duration_seconds",
 		Help:    "HTTP request latency by route pattern.",
 		Buckets: prometheus.DefBuckets,
 	}, []string{"pattern"})
 
 	httpInFlight = promauto.NewGauge(prometheus.GaugeOpts{
-		Name: "adera_http_requests_in_flight",
+		Name: "kudosay_http_requests_in_flight",
 		Help: "HTTP requests currently being served.",
 	})
 )

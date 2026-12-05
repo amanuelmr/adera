@@ -11,8 +11,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/auth"
-	"github.com/adera-platform/backend/internal/platform/storage"
+	"github.com/kudosay-platform/backend/internal/auth"
+	"github.com/kudosay-platform/backend/internal/platform/storage"
 )
 
 func TestDocsRoutes(t *testing.T) {

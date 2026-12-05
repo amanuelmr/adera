@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adera-platform/backend/internal/categories"
-	"github.com/adera-platform/backend/internal/platform/web"
-	"github.com/adera-platform/backend/internal/ratings"
-	"github.com/adera-platform/backend/internal/targets"
+	"github.com/kudosay-platform/backend/internal/categories"
+	"github.com/kudosay-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/ratings"
+	"github.com/kudosay-platform/backend/internal/targets"
 )
 
 // Discovery pages: a home page and one page per category, so the places

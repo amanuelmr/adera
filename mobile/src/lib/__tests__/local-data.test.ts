@@ -25,16 +25,16 @@ import { wipeLocalAccountData } from '../local-data';
 
 it('removes drafts, the offline queue and saved review photos, and nothing else', async () => {
   await AsyncStorage.multiSet([
-    ['adera.review-draft.v1:user-1:t1', '{}'],
-    ['adera.review-draft.v1:user-2:t9', '{}'],
-    ['adera.settings', '{"dataSaver":true}'],
-    ['adera.language', 'am'],
+    ['kudosay.review-draft.v1:user-1:t1', '{}'],
+    ['kudosay.review-draft.v1:user-2:t9', '{}'],
+    ['kudosay.settings', '{"dataSaver":true}'],
+    ['kudosay.language', 'am'],
   ]);
 
   await wipeLocalAccountData();
 
   expect(mockClearQueue).toHaveBeenCalled();
-  expect(await AsyncStorage.getAllKeys()).toEqual(['adera.settings', 'adera.language']);
+  expect(await AsyncStorage.getAllKeys()).toEqual(['kudosay.settings', 'kudosay.language']);
   expect(mockFiles[0].delete).toHaveBeenCalled();
   expect(mockFiles[1].delete).toHaveBeenCalled();
   expect(mockFiles[2].delete).not.toHaveBeenCalled();
@@ -42,7 +42,7 @@ it('removes drafts, the offline queue and saved review photos, and nothing else'
 
 it('keeps going when one part fails', async () => {
   mockClearQueue.mockRejectedValueOnce(new Error('storage full'));
-  await AsyncStorage.setItem('adera.review-draft.v1:user-1:t1', '{}');
+  await AsyncStorage.setItem('kudosay.review-draft.v1:user-1:t1', '{}');
   await expect(wipeLocalAccountData()).resolves.toBeUndefined();
-  expect(await AsyncStorage.getItem('adera.review-draft.v1:user-1:t1')).toBeNull();
+  expect(await AsyncStorage.getItem('kudosay.review-draft.v1:user-1:t1')).toBeNull();
 });

@@ -19,7 +19,7 @@ import { registerDeviceToken, unregisterDeviceToken, type DevicePlatform } from 
 let currentToken: string | undefined;
 
 // The last token successfully registered, and for which account.
-const REGISTRATION_KEY = 'adera.push_registration';
+const REGISTRATION_KEY = 'kudosay.push_registration';
 
 function toDevicePlatform(osName: string): DevicePlatform | undefined {
   return osName === 'android' ? 'android' : undefined;

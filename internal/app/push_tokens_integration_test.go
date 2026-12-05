@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/notifications"
+	"github.com/kudosay-platform/backend/internal/notifications"
 )
 
 func pushToken(name string) string { return "push-token-" + name + strings.Repeat("x", 40) }

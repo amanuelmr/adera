@@ -1,6 +1,6 @@
 # Architecture
 
-Adera is a **modular monolith**: one deployable Go service, PostgreSQL for
+Kudosay is a **modular monolith**: one deployable Go service, PostgreSQL for
 data + search + aggregation, S3-compatible object storage for media. No Redis,
 no Elasticsearch, and no external message broker — PostgreSQL demonstrably
 covers MVP search, filtering, transactions, aggregation, and a transactional

@@ -14,8 +14,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/adera-platform/backend/internal/notifications"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/notifications"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Business is the owning entity behind one or more review targets.

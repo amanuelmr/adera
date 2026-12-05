@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/config"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Behind a proxy every request arrives from the proxy's address; the limiter

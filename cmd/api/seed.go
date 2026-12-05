@@ -8,18 +8,18 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/adera-platform/backend/internal/businesses"
-	"github.com/adera-platform/backend/internal/platform/config"
-	"github.com/adera-platform/backend/internal/platform/security"
-	"github.com/adera-platform/backend/internal/reviews"
-	"github.com/adera-platform/backend/internal/targets"
-	"github.com/adera-platform/backend/internal/users"
+	"github.com/kudosay-platform/backend/internal/businesses"
+	"github.com/kudosay-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/security"
+	"github.com/kudosay-platform/backend/internal/reviews"
+	"github.com/kudosay-platform/backend/internal/targets"
+	"github.com/kudosay-platform/backend/internal/users"
 )
 
 // Development seed data. Refused in production. Credentials below work ONLY
 // in development and are documented in the README:
 //
-//	admin:     SEED_ADMIN_EMAIL (default admin@adera.local) / SEED_ADMIN_PASSWORD (default "admin12345!")
+//	admin:     SEED_ADMIN_EMAIL (default admin@kudosay.local) / SEED_ADMIN_PASSWORD (default "admin12345!")
 //	customers: abebe@example.com … / "password123"
 //	owner:     owner@kategna.example.com / "password123"
 func seed(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
@@ -66,7 +66,7 @@ func seed(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 	if adminPassword == "" {
 		adminPassword = "admin12345!"
 	}
-	adminID, err := newUser("Adera Admin", cfg.SeedAdminEmail, adminPassword)
+	adminID, err := newUser("Kudosay Admin", cfg.SeedAdminEmail, adminPassword)
 	if err != nil {
 		return err
 	}

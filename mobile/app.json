@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Adera",
-    "slug": "adera",
+    "name": "Kudosay",
+    "slug": "kudosay",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "adera",
+    "scheme": "kudosay",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "work.amanuel.adera",
+      "bundleIdentifier": "work.amanuel.kudosay",
       "supportsTablet": false
     },
     "android": {
@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "work.amanuel.adera",
+      "package": "work.amanuel.kudosay",
       "intentFilters": [
         {
           "action": "VIEW",
@@ -61,8 +61,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Adera needs access to your photos so you can attach them to a review.",
-          "cameraPermission": "Adera needs access to your camera so you can photograph what you're reviewing."
+          "photosPermission": "Kudosay needs access to your photos so you can attach them to a review.",
+          "cameraPermission": "Kudosay needs access to your camera so you can photograph what you're reviewing."
         }
       ],
       [
@@ -76,7 +76,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Adera uses your location to show places rated near you."
+          "locationWhenInUsePermission": "Kudosay uses your location to show places rated near you."
         }
       ],
       [

@@ -1,6 +1,6 @@
 # UI Inspiration Research — Global Review Platforms (2025–2026)
 
-**Purpose:** Pattern research to inform Adera, the Ethiopian trusted review platform. Backend-first MVP; this document informs API/data-model decisions now and frontend design later.
+**Purpose:** Pattern research to inform Kudosay, the Ethiopian trusted review platform. Backend-first MVP; this document informs API/data-model decisions now and frontend design later.
 **Date accessed for all sources: 2026-07-17.**
 **Research method & honesty note:** Findings are based on web search results, platform help-center documentation, corporate trust pages, and secondary UX-analysis articles. The researcher could not screenshot or interactively browse live logged-in UIs, and one direct fetch (Trustpilot's review-labels help article) failed to render (JS-only page), so some details are corroborated from help docs and third-party write-ups rather than first-hand inspection. Items not fully verified are marked **[unverified detail]**. Treat exact pixel-level claims with caution; treat the structural/behavioral claims as reliable.
 
@@ -19,7 +19,7 @@
 ### 1.2 Helpful-vote mechanics (reactions)
 - **Source:** Yelp Support — "How do I vote a review as useful, funny, or cool?" — https://www.yelp-support.com/article/How-do-I-vote-a-review-as-useful-funny-or-cool?l=en_US ; Yelp blog — https://blog.yelp.com/community/yelp-reveals-its-most-interesting-reviews-plus-new-in-app-review-reactions/
 - **Observation:** Yelp migrated its classic "Useful / Funny / Cool" votes to four reactions: "Helpful," "Thanks," "Love this," "Oh no" (old votes were mapped into the new ones). Reactions are one-tap, per-review, per-user.
-- **Adopt:** A single "Helpful" vote for MVP (one per user per review, reversible, counted, feeds ranking). Yelp's vote-type migration shows the backend should not paint itself into a boolean corner; Adera keeps votes in their own table so a `type` column can be added later.
+- **Adopt:** A single "Helpful" vote for MVP (one per user per review, reversible, counted, feeds ranking). Yelp's vote-type migration shows the backend should not paint itself into a boolean corner; Kudosay keeps votes in their own table so a `type` column can be added later.
 - **Avoid:** Launching with 4 whimsical reaction types — it fragments the ranking signal; "Funny/Cool" style votes add little decision value.
 
 ### 1.3 Trust / moderation messaging (recommendation software)
@@ -41,8 +41,8 @@
 ### 2.2 Review card anatomy & attributes
 - **Source:** OpenWeb Ninja API field list — https://www.openwebninja.com/api/google-maps-reviews ; Google Maps support threads — https://support.google.com/maps/thread/328305069
 - **Observation:** Each review carries: reviewer name/photo, Local Guide level + contribution count, star rating, relative date, text, photos, structured attributes (service type, meal type, price chips), owner response with its own timestamp, and a helpful count. Rating-only reviews are allowed.
-- **Adopt:** Relative dates (frontend concern; backend returns RFC 3339); structured attribute data per category (Adera: category criteria + discovery source + price paid); owner response stored as a distinct entity with its own timestamps (implemented).
-- **Avoid:** Google's anonymous-feeling "A Google user" fallback; Adera requires a display name. Adera also requires review text (min 20 chars) because a trust-focused platform with a small corpus needs substance; revisit if submission volume suffers.
+- **Adopt:** Relative dates (frontend concern; backend returns RFC 3339); structured attribute data per category (Kudosay: category criteria + discovery source + price paid); owner response stored as a distinct entity with its own timestamps (implemented).
+- **Avoid:** Google's anonymous-feeling "A Google user" fallback; Kudosay requires a display name. Kudosay also requires review text (min 20 chars) because a trust-focused platform with a small corpus needs substance; revisit if submission volume suffers.
 
 ### 2.3 Owner responses & reporting
 - **Source:** Google Business Profile Help — https://support.google.com/business/answer/4596773?hl=en ; https://support.google.com/contributionpolicy/answer/7445749?hl=en ; https://yourcx.io/en/blog/2025/12/best-practice-response-time-for-google-maps-reviews/
@@ -63,14 +63,14 @@
 ### 3.2 Aggregate score design
 - **Source:** https://help.trustpilot.com/s/article/TrustScore-and-star-rating-explained?language=en_US
 - **Observation:** TrustScore (1.0–5.0, one decimal) is not a plain mean: it weights recency and volume and uses a Bayesian-style prior so few-review businesses aren't extreme.
-- **Adopt:** Bayesian confidence-adjusted **ranking** score computed server-side and documented publicly (docs/rating-and-ranking.md) — but Adera shows the **raw average, unaltered, right next to it** with the count ("4.3 · 128 reviews").
+- **Adopt:** Bayesian confidence-adjusted **ranking** score computed server-side and documented publicly (docs/rating-and-ranking.md) — but Kudosay shows the **raw average, unaltered, right next to it** with the count ("4.3 · 128 reviews").
 - **Avoid:** Hiding the fact that a ranking score isn't a simple mean; that discovery erodes trust when users compute it themselves.
 
 ### 3.3 Trust/transparency messaging
 - **Source:** Trustpilot Trust Report 2025 — https://corporate.trustpilot.com/trust/trust-report-2025 ; https://cdn.trustpilot.net/trustsite-consumersite/trustpilot-transparency-report-2024.pdf
 - **Observation:** Annual public Trust Report with hard numbers (4.5M fake reviews removed in 2024, 90% automatically); flagged reviews remain visible while under investigation; the flag flow tells the flagger what happens next.
 - **Adopt:** Even at small scale, publish simple moderation stats (reviews received/removed/reasons) — the moderation_actions audit table makes these counters trivial; reports get a trackable status.
-- **Avoid:** Overclaiming AI moderation Adera doesn't have; MVP messaging is "reviewed by our team," not "AI-powered."
+- **Avoid:** Overclaiming AI moderation Kudosay doesn't have; MVP messaging is "reviewed by our team," not "AI-powered."
 
 ---
 
@@ -80,7 +80,7 @@
 - **Source:** https://www.tripadvisor.com/business/insights/resources/bubble-rating ; https://www.tripadvisor.com/Trust-lvBd3L1aU38Y.html ; https://www.guesttouch.com/blog/understanding-tripadvisors-new-rating-updates-a-quick-guide-for-hoteliers
 - **Observation:** Overall 1–5 rating with labeled points ("Terrible" → "Excellent"); *optional* category sub-ratings that change by property type; trip metadata (traveler type, month of visit); title required; since early 2025 the aggregate displays to the nearest tenth.
 - **Adopt:** Category-specific sub-ratings driven by a database `category → criteria[]` table (the key schema decision — implemented as `category_criteria` with per-criterion required flag, scale, translations); visit-context metadata (`experience_date`, `discovery_source`); tenth-precision aggregates.
-- **Avoid:** "Bubbles" (trademark-adjacent); making all sub-ratings required; long minimum text requirements that suppress submissions in a nascent market (Adera minimum: 20 characters).
+- **Avoid:** "Bubbles" (trademark-adjacent); making all sub-ratings required; long minimum text requirements that suppress submissions in a nascent market (Kudosay minimum: 20 characters).
 
 ### 4.2 Trending / awards
 - **Source:** https://www.tripadvisor.com/TravelersChoice ; https://www.tripadvisor.com/Trust-lAkEadpFVLyU.html
@@ -111,8 +111,8 @@
 ### 6.1 Verified diner model & dining criteria
 - **Source:** https://help.opentable.com/s/article/Ratings-and-Reviews-1505261056054?language=en_US ; https://www.opentable.com/restaurant-solutions/resources/opentable-diners-choice/
 - **Observation:** Reviews only after a completed reservation — every review is "verified diner" by construction. Post-visit prompt asks overall stars plus **Food, Service, Ambiance, Value**; per-criterion averages are displayed on the restaurant page.
-- **Adopt:** Proven minimal dining criteria set — folded into Adera's restaurant criteria (taste, service speed, atmosphere, price fairness…); per-criterion averages exposed on the target stats endpoint.
-- **Avoid:** Closed-loop-only reviews at MVP — Adera doesn't own transactions initially, so a pure OpenTable model yields zero reviews. Hybrid instead: open reviews + higher-trust labels for verifiable ones.
+- **Adopt:** Proven minimal dining criteria set — folded into Kudosay's restaurant criteria (taste, service speed, atmosphere, price fairness…); per-criterion averages exposed on the target stats endpoint.
+- **Avoid:** Closed-loop-only reviews at MVP — Kudosay doesn't own transactions initially, so a pure OpenTable model yields zero reviews. Hybrid instead: open reviews + higher-trust labels for verifiable ones.
 
 ### 6.2 Diners' Choice (trending)
 - **Source:** https://help.opentable.com/s/article/What-are-OpenTable-Diners-Choice-lists-1505260081693?language=en_US
@@ -135,7 +135,7 @@
 
 - **Source:** https://help.doordash.com/en-us/consumers/article/frequently-asked-questions-most-liked-items-item-ratings ; https://help.doordash.com/en-us/merchants/article/how-are-customer-reviews-collected-and-displayed ; https://www.restaurantbusinessonline.com/technology/doordash-adds-reviews-food-ratings-app
 - **Observation:** Post-order flow triggers on next app open: simplified sentiment scale, one-tap **tag chips** ("Good Flavor," "Accurate Order," "Late Delivery"), then optional text; item-level thumbs produce "Most Liked" menu tags. Store rating shown as lifetime 1–5.
-- **Adopt:** Tag-chip feedback is the middle ground between star-only and full text — Adera's structured criteria play this role in MVP; dish-level ratings are an explicitly deferred feature ("best kitfo in the area" is a killer local feature for phase 2).
+- **Adopt:** Tag-chip feedback is the middle ground between star-only and full text — Kudosay's structured criteria play this role in MVP; dish-level ratings are an explicitly deferred feature ("best kitfo in the area" is a killer local feature for phase 2).
 - **Avoid:** Replacing stars with non-standard scales — DoorDash can afford it because it owns the transaction loop.
 
 ---
@@ -145,7 +145,7 @@
 - **Source:** https://www.amazon.com/gp/help/customer/display.html?nodeId=G8UYX7LALQC8V9KA ; https://www.aboutamazon.com/news/retail/amazon-customer-reviews-star-ratings ; https://www.aboutamazon.com/news/amazon-ai/amazon-improves-customer-reviews-with-generative-ai
 - **Observation:** "Verified Purchase" label when Amazon confirms the purchase; displayed star average is **weighted**, not a raw mean; histogram rows filter on tap; helpful counts in natural language ("312 people found this helpful"); top-positive/top-critical pair shown side by side; LLM "Customers say" summaries with sentiment chips that link to supporting reviews.
 - **Adopt:** The **top-positive + top-critical pair** (excellent fairness signal, computable from helpful votes — supported by sort options); verified-average shown separately from raw average (implemented in stats endpoint). Chips-link-to-evidence is the pattern to keep if summaries ever ship.
-- **Avoid:** Weighted averages presented *as* the average (Adera never alters the displayed mean); AI summaries at MVP — especially for Amharic without evaluated NLP quality, a wrong summary damages the trust brand disproportionately.
+- **Avoid:** Weighted averages presented *as* the average (Kudosay never alters the displayed mean); AI summaries at MVP — especially for Amharic without evaluated NLP quality, a wrong summary damages the trust brand disproportionately.
 
 ---
 

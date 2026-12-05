@@ -6,13 +6,13 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 func validConfig() Config {
 	return Config{
 		Env:                EnvDevelopment,
-		DatabaseURL:        "postgres://localhost/adera",
+		DatabaseURL:        "postgres://localhost/kudosay",
 		JWTSecret:          "development-secret-at-least-32-bytes!!",
 		AccessTokenTTL:     15 * time.Minute,
 		RefreshTokenTTL:    24 * time.Hour,
@@ -28,8 +28,8 @@ func validConfig() Config {
 func withProduction(c *Config) {
 	c.Env = EnvProduction
 	c.JWTSecret = "production-secret-at-least-32-bytes!!"
-	c.DatabaseURL = "postgres://u:p@db.example/adera?sslmode=require"
-	c.BaseURL = "https://adera.example"
+	c.DatabaseURL = "postgres://u:p@db.example/kudosay?sslmode=require"
+	c.BaseURL = "https://kudosay.example"
 	c.RateLimitEnabled = true
 }
 
@@ -37,8 +37,8 @@ func withProduction(c *Config) {
 func withSMTP(c *Config) {
 	c.SMTPHost = "smtp.example.com"
 	c.SMTPPort = 587
-	c.SMTPFromAddress = "no-reply@adera.example.com"
-	c.SMTPFromName = "Adera"
+	c.SMTPFromAddress = "no-reply@kudosay.example.com"
+	c.SMTPFromName = "Kudosay"
 	c.SMTPTLS = SMTPTLSStartTLS
 	c.SMTPTimeout = 10 * time.Second
 }
@@ -251,18 +251,18 @@ func TestProductionRefusesUnsafeSettings(t *testing.T) {
 		want   string
 	}{
 		{"rate limiting off", func(c *Config) { c.RateLimitEnabled = false }, "RATE_LIMIT_ENABLED"},
-		{"database without sslmode", func(c *Config) { c.DatabaseURL = "postgres://u:p@db.example/adera" }, "sslmode"},
-		{"database sslmode prefer", func(c *Config) { c.DatabaseURL = "postgres://u:p@db.example/adera?sslmode=prefer" }, "sslmode"},
+		{"database without sslmode", func(c *Config) { c.DatabaseURL = "postgres://u:p@db.example/kudosay" }, "sslmode"},
+		{"database sslmode prefer", func(c *Config) { c.DatabaseURL = "postgres://u:p@db.example/kudosay?sslmode=prefer" }, "sslmode"},
 		{"database sslmode disable", func(c *Config) { c.DatabaseURL = "host=db.example sslmode=disable" }, "sslmode"},
-		{"plain http base url", func(c *Config) { c.BaseURL = "http://adera.example" }, "BASE_URL"},
+		{"plain http base url", func(c *Config) { c.BaseURL = "http://kudosay.example" }, "BASE_URL"},
 		{"storage without tls", func(c *Config) {
 			c.StorageEnabled, c.StorageAccessKey, c.StorageSecretKey = true, "k", "s"
-			c.StoragePublicBaseURL = "https://media.adera.example"
+			c.StoragePublicBaseURL = "https://media.kudosay.example"
 		}, "STORAGE_USE_SSL"},
 		{"storage public url over http", func(c *Config) {
 			c.StorageEnabled, c.StorageAccessKey, c.StorageSecretKey = true, "k", "s"
 			c.StorageUseSSL = true
-			c.StoragePublicBaseURL = "http://media.adera.example"
+			c.StoragePublicBaseURL = "http://media.kudosay.example"
 		}, "STORAGE_PUBLIC_BASE_URL"},
 	}
 	for _, tt := range tests {
@@ -280,11 +280,11 @@ func TestProductionRefusesUnsafeSettings(t *testing.T) {
 	ok := validConfig()
 	withProduction(&ok)
 	ok.StorageEnabled, ok.StorageAccessKey, ok.StorageSecretKey = true, "k", "s"
-	ok.StorageUseSSL, ok.StoragePublicBaseURL = true, "https://media.adera.example"
+	ok.StorageUseSSL, ok.StoragePublicBaseURL = true, "https://media.kudosay.example"
 	for _, dsn := range []string{
 		"postgresql://u:p@ep-x-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
-		"postgres://u:p@db.example/adera?sslmode=verify-full",
-		"host=db.example dbname=adera sslmode='verify-ca'",
+		"postgres://u:p@db.example/kudosay?sslmode=verify-full",
+		"host=db.example dbname=kudosay sslmode='verify-ca'",
 	} {
 		ok.DatabaseURL = dsn
 		assert.NoError(t, ok.Validate(), dsn)
@@ -293,7 +293,7 @@ func TestProductionRefusesUnsafeSettings(t *testing.T) {
 
 func TestLoadRefusesMalformedValues(t *testing.T) {
 	t.Setenv("APP_ENV", EnvDevelopment)
-	t.Setenv("DATABASE_URL", "postgres://localhost/adera")
+	t.Setenv("DATABASE_URL", "postgres://localhost/kudosay")
 	t.Setenv("RATE_LIMIT_ENABLED", "flase")
 	t.Setenv("ACCESS_TOKEN_TTL", "15 minutes")
 	t.Setenv("SMTP_PORT", "five-eight-seven")
@@ -304,7 +304,7 @@ func TestLoadRefusesMalformedValues(t *testing.T) {
 }
 
 func TestLoadDefaults(t *testing.T) {
-	t.Setenv("DATABASE_URL", "postgres://localhost/adera")
+	t.Setenv("DATABASE_URL", "postgres://localhost/kudosay")
 	t.Setenv("CORS_ALLOWED_ORIGINS", "")
 
 	t.Setenv("APP_ENV", EnvDevelopment)
@@ -314,8 +314,8 @@ func TestLoadDefaults(t *testing.T) {
 
 	t.Setenv("APP_ENV", EnvProduction)
 	t.Setenv("JWT_SECRET", "production-secret-at-least-32-bytes!!")
-	t.Setenv("DATABASE_URL", "postgres://u:p@db.example/adera?sslmode=require")
-	t.Setenv("BASE_URL", "https://adera.example")
+	t.Setenv("DATABASE_URL", "postgres://u:p@db.example/kudosay?sslmode=require")
+	t.Setenv("BASE_URL", "https://kudosay.example")
 	c, err = Load()
 	assert.NoError(t, err)
 	assert.Empty(t, c.CORSAllowedOrigins, "no cross-origin callers by default in production")
