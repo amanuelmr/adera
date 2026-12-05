@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/adera-platform/backend/internal/platform/database"
+	"github.com/kudosay-platform/backend/internal/platform/database"
 )
 
 // FormerMemberName replaces an erased account's display name. Clients show

@@ -4,9 +4,9 @@ import * as SecureStore from 'expo-secure-store';
 // §6) — never SharedPreferences/plain storage. expo-secure-store has no web
 // implementation; this app is Android-first (§1.2) and auth intentionally
 // doesn't fall back to an insecure web store.
-const ACCESS_TOKEN_KEY = 'adera.access_token';
-const REFRESH_TOKEN_KEY = 'adera.refresh_token';
-const USER_ID_KEY = 'adera.user_id';
+const ACCESS_TOKEN_KEY = 'kudosay.access_token';
+const REFRESH_TOKEN_KEY = 'kudosay.refresh_token';
+const USER_ID_KEY = 'kudosay.user_id';
 
 export type TokenPair = { accessToken: string; refreshToken: string };
 

@@ -24,8 +24,8 @@ Release builds turn on R8 minification and resource shrinking
 ## One-time setup
 
 1. **Project:** `eas init`, then `eas build:configure` if prompted. The
-   Android package is `work.amanuel.adera`. It's permanent once it's on Play.
-2. **Push (Firebase):** create an Android app for `work.amanuel.adera` in
+   Android package is `work.amanuel.kudosay`. It's permanent once it's on Play.
+2. **Push (Firebase):** create an Android app for `work.amanuel.kudosay` in
    Firebase, download `google-services.json`, and store it as an EAS *file*
    environment variable named `GOOGLE_SERVICES_JSON` (visibility: secret)
    for the development, preview and production environments. Don't commit it.

@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/security"
+	"github.com/kudosay-platform/backend/internal/platform/security"
 )
 
 // Refreshing keeps a session going, but only up to SessionMaxLifetime from

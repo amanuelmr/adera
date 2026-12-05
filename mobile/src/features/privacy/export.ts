@@ -3,7 +3,7 @@ import * as Sharing from 'expo-sharing';
 
 import { apiClient, unwrap } from '@/api/client';
 
-const EXPORT_FILE_NAME = 'adera-data-export.json';
+const EXPORT_FILE_NAME = 'kudosay-data-export.json';
 
 /**
  * Fetches everything the server holds about the signed-in user and hands it

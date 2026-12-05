@@ -1,6 +1,6 @@
-# Adera (አደራ) — Trusted Ethiopian Review Platform
+# Kudosay — Trusted Ethiopian Review Platform
 
-Adera helps Ethiopian consumers make better decisions before spending money —
+Kudosay helps Ethiopian consumers make better decisions before spending money —
 on electronics and phone repair, salons and barbers, online sellers and
 delivery, and restaurants and cafés discovered through TikTok and Instagram.
 
@@ -24,7 +24,7 @@ disappoints. No existing platform combines verified experiences, Amharic-first
 discovery, resident-oriented categories, public business accountability, and a
 way to compare online hype against real experience.
 
-Adera is that missing layer. It is built around **trustworthy, structured,
+Kudosay is that missing layer. It is built around **trustworthy, structured,
 locally relevant reviews** rather than a single star rating:
 
 - **Category-specific criteria** stored in the database (electronics
@@ -42,8 +42,9 @@ locally relevant reviews** rather than a single star rating:
 - **Visible review disclosures** for discounts, free products/services,
   payments, and material relationships, returned on every review surface.
 
-The name *Adera* (አደራ) is Amharic for a sacred trust — something entrusted to
-you to safeguard.
+The name *Kudosay* joins *kudos* and *say*: people having their say about the
+places they spend money — credit where it is earned, and an honest word where
+it is not.
 
 ## Quick Start
 
@@ -70,7 +71,7 @@ go run ./cmd/api serve
 
 | Account | Identifier | Password |
 |---|---|---|
-| Admin (admin + moderator) | `admin@adera.local` | `admin12345!` (or `SEED_ADMIN_PASSWORD`) |
+| Admin (admin + moderator) | `admin@kudosay.local` | `admin12345!` (or `SEED_ADMIN_PASSWORD`) |
 | Customers | `abebe@example.com` … `yonas@example.com` | `password123` |
 | Business owner (claimed "Kategna") | `owner@kategna.example.com` | `password123` |
 
@@ -124,7 +125,7 @@ path locally, point it at a catcher such as MailHog:
 ```bash
 docker run -d -p 1025:1025 -p 8025:8025 mailhog/mailhog
 export SMTP_HOST=127.0.0.1 SMTP_PORT=1025 SMTP_TLS=none \
-       SMTP_FROM_ADDRESS=no-reply@adera.local
+       SMTP_FROM_ADDRESS=no-reply@kudosay.local
 ```
 
 ### Documentation map

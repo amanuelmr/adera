@@ -126,15 +126,15 @@ func TestAuthenticateMiddleware(t *testing.T) {
 var assertAnError = &Error{Status: 401, Code: CodeUnauthorized, Message: "nope"}
 
 func TestCORSAllowlist(t *testing.T) {
-	handler := CORS([]string{"https://app.adera.et"})(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+	handler := CORS([]string{"https://app.kudosay.et"})(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	}))
 
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("GET", "/", nil)
-	req.Header.Set("Origin", "https://app.adera.et")
+	req.Header.Set("Origin", "https://app.kudosay.et")
 	handler.ServeHTTP(rec, req)
-	assert.Equal(t, "https://app.adera.et", rec.Header().Get("Access-Control-Allow-Origin"))
+	assert.Equal(t, "https://app.kudosay.et", rec.Header().Get("Access-Control-Allow-Origin"))
 
 	rec = httptest.NewRecorder()
 	req = httptest.NewRequest("GET", "/", nil)
@@ -155,7 +155,7 @@ func TestRecoverMiddleware(t *testing.T) {
 
 func TestPublicCache(t *testing.T) {
 	handler := PublicCache(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		Respond(w, http.StatusOK, map[string]string{"name": "Adera"})
+		Respond(w, http.StatusOK, map[string]string{"name": "Kudosay"})
 	}))
 
 	req := httptest.NewRequest(http.MethodGet, "/api/v1/categories", nil)

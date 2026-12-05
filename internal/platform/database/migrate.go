@@ -31,7 +31,7 @@ func Migrate(ctx context.Context, pool *pgxpool.Pool, fsys fs.FS) error {
 	}
 	defer conn.Release()
 
-	// Arbitrary fixed key identifying "adera schema migration".
+	// Arbitrary fixed key identifying "kudosay schema migration".
 	const lockKey = 7431_0001
 	if _, err := conn.Exec(ctx, "SELECT pg_advisory_lock($1)", lockKey); err != nil {
 		return fmt.Errorf("acquiring migration lock: %w", err)

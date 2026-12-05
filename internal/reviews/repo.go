@@ -13,8 +13,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/adera-platform/backend/internal/platform/database"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/database"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Repo persists reviews and keeps target_rating_stats consistent within the

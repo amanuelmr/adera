@@ -1,4 +1,4 @@
-# Tech Stack Decisions — Adera Backend (Go + PostgreSQL)
+# Tech Stack Decisions — Kudosay Backend (Go + PostgreSQL)
 
 **Research date:** 2026-07-17. Each version below is marked **[verified]** (checked against the named primary source on that date) or **[assumed]**.
 

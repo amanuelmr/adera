@@ -46,7 +46,7 @@
     "haveAccount": "መለያ አለዎት? ይግቡ",
     "acceptPrivacy": "የግላዊነት ማሳወቂያውን አንብቤ ተቀብያለሁ",
     "readPrivacy": "የግላዊነት ማሳወቂያውን ያንብቡ",
-    "privacyUnavailable": "የግላዊነት ማሳወቂያውን ለመጫን Adera ጋር መድረስ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
+    "privacyUnavailable": "የግላዊነት ማሳወቂያውን ለመጫን Kudosay ጋር መድረስ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
     "createAccountTitle": "መለያዎን ይፍጠሩ",
     "name": "ስም",
     "email": "ኢሜይል",
@@ -130,7 +130,7 @@
   },
   "updateRequired": {
     "title": "ማዘመን ያስፈልጋል",
-    "body": "የAdera ይህ ስሪት ከአሁን በኋላ አይደገፍም። መተግበሪያውን ለመቀጠል ያዘምኑ።",
+    "body": "የKudosay ይህ ስሪት ከአሁን በኋላ አይደገፍም። መተግበሪያውን ለመቀጠል ያዘምኑ።",
     "checkStore": "እባክዎ የቅርብ ጊዜውን ስሪት ለማግኘት Play Store ን ይመልከቱ።"
   },
   "settings": {
@@ -162,7 +162,7 @@
     "idleBody": "በአቅራቢያዎ ያሉ ጥሩ ቦታዎችን ይመልከቱ።",
     "show": "በአቅራቢያ ያሉ ቦታዎችን አሳይ",
     "deniedBody": "የአካባቢ ፍቃድ ተከልክሏል — በአቅራቢያ ያሉትን ለማየት ይፍቀዱ።",
-    "blockedBody": "ለAdera አካባቢ ጠፍቷል። በአቅራቢያ ያሉትን ለማየት በቅንብሮች ውስጥ ያብሩት።",
+    "blockedBody": "ለKudosay አካባቢ ጠፍቷል። በአቅራቢያ ያሉትን ለማየት በቅንብሮች ውስጥ ያብሩት።",
     "errorBody": "አካባቢዎን ማግኘት አልተቻለም። አካባቢ መብራቱን ያረጋግጡ እና እንደገና ይሞክሩ።",
     "openSettings": "ቅንብሮችን ክፈት",
     "empty": "እስካሁን በአቅራቢያ ምንም የለም።",
@@ -298,7 +298,7 @@
     "emailVerified": "✓ ኢሜይል ተረጋግጧል",
     "yourReviews": "የእርስዎ ግምገማዎች",
     "noReviews": "እስካሁን ምንም ግምገማ አልጻፉም።",
-    "privacyPrompt": "Adera በመረጃዎ ምን እንደሚያደርግ የሚገልጸውን የግላዊነት ማሳወቂያ ያንብቡ እና ይቀበሉ።",
+    "privacyPrompt": "Kudosay በመረጃዎ ምን እንደሚያደርግ የሚገልጸውን የግላዊነት ማሳወቂያ ያንብቡ እና ይቀበሉ።",
     "privacyAccept": "እቀበላለሁ"
   },
   "sessions": {
@@ -418,7 +418,8 @@
     "topRated": "ከፍተኛ ደረጃ",
     "trending": "ተወዳጅ",
     "thisMonth_one": "በዚህ ወር {{count}} ግምገማ",
-    "thisMonth_other": "በዚህ ወር {{count}} ግምገማዎች"
+    "thisMonth_other": "በዚህ ወር {{count}} ግምገማዎች",
+    "tagline": "በኢትዮጵያ ስላሉ ቦታዎች ታማኝ ግምገማዎች"
   },
   "activity": {
     "markAllRead": "ሁሉንም እንደተነበበ ምልክት አድርግ",
@@ -429,10 +430,10 @@
   },
   "share": {
     "thisPlace": "ይህ ቦታ",
-    "targetRated": "{{name}} — በAdera ላይ {{rating}}★",
-    "target": "{{name}} በAdera ላይ",
-    "reviewRated": "\"{{quote}}\" — የ{{name}} {{rating}}★ ግምገማ በAdera ላይ",
-    "review": "\"{{quote}}\" — የ{{name}} ግምገማ በAdera ላይ"
+    "targetRated": "{{name}} — በKudosay ላይ {{rating}}★",
+    "target": "{{name}} በKudosay ላይ",
+    "reviewRated": "\"{{quote}}\" — የ{{name}} {{rating}}★ ግምገማ በKudosay ላይ",
+    "review": "\"{{quote}}\" — የ{{name}} ግምገማ በKudosay ላይ"
   },
   "sync": {
     "pending_one": "{{count}} ንጥል ለመላክ እየጠበቀ ነው — መሞከራችንን እንቀጥላለን።",
@@ -457,7 +458,8 @@
     "submit": "ቦታውን አስገባ",
     "submittedTitle": "እናመሰግናለን — ቦታው ገብቷል",
     "submittedBody": "አወያይ ያረጋግጠዋል። ሲታተም እናሳውቅዎታለን፣ ከዚያም መገምገም ይችላሉ።",
-    "rateLimited": "ዛሬ ብዙ ቦታዎችን ጨምረዋል — ነገ እንደገና ይሞክሩ።"
+    "rateLimited": "ዛሬ ብዙ ቦታዎችን ጨምረዋል — ነገ እንደገና ይሞክሩ።",
+    "verified": "የተረጋገጠ ንግድ"
   },
   "cache": {
     "offline": "ከመስመር ውጭ ነዎት — {{when}} የተቀመጠውን እያሳየን ነው።",
@@ -466,12 +468,12 @@
   },
   "data": {
     "noticeTitle": "የግላዊነት ማሳወቂያ",
-    "noticeBody": "Adera ስለእርስዎ ምን እንደሚሰበስብ፣ ለምን፣ ሌላ ማን እንደሚይዘው እና ለምን ያህል ጊዜ እንደሚቀመጥ።",
+    "noticeBody": "Kudosay ስለእርስዎ ምን እንደሚሰበስብ፣ ለምን፣ ሌላ ማን እንደሚይዘው እና ለምን ያህል ጊዜ እንደሚቀመጥ።",
     "readNotice": "የግላዊነት ማሳወቂያውን ያንብቡ",
     "exportHeading": "መረጃዬን አውርድ",
-    "exportBody": "Adera ስለእርስዎ የያዘው ሁሉ፣ ሊያስቀምጡት ወይም ሊልኩት በሚችሉት አንድ ፋይል። በውስጡ ያሉት የፎቶዎችዎ እና የደረሰኞችዎ ሊንኮች ለአንድ ሰዓት ይሰራሉ።",
+    "exportBody": "Kudosay ስለእርስዎ የያዘው ሁሉ፣ ሊያስቀምጡት ወይም ሊልኩት በሚችሉት አንድ ፋይል። በውስጡ ያሉት የፎቶዎችዎ እና የደረሰኞችዎ ሊንኮች ለአንድ ሰዓት ይሰራሉ።",
     "export": "መረጃዬን አውርድ",
-    "exportTitle": "የእርስዎ የAdera መረጃ",
+    "exportTitle": "የእርስዎ የKudosay መረጃ",
     "deleteHeading": "መለያ ሰርዝ",
     "deleteBody": "ወዲያውኑ ከሁሉም መሣሪያዎች ይወጣሉ፤ መለያዎም ከ7 ቀናት በኋላ ይደመሰሳል። ከዚያ በፊት መግባት ይሰርዘዋል። ስምዎ፣ ኢሜይልዎ፣ የይለፍ ቃልዎ፣ ፎቶዎችዎ እና ደረሰኞችዎ ይሰረዛሉ። ግምገማዎችዎ በቀድሞ አባል ስም ይቆያሉ፤ እንዲጠፉ የሚፈልጓቸውን አስቀድመው ያስወግዱ።",
     "delete": "መለያ ሰርዝ",

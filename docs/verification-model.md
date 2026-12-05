@@ -1,6 +1,6 @@
 # Review Verification Model
 
-Adera grades every review's trustworthiness with an explicit
+Kudosay grades every review's trustworthiness with an explicit
 `verification_level`. Levels only ever move **up**, each upgrade has a defined
 trigger, and **no review is labeled verified until the required process has
 succeeded**.
@@ -48,7 +48,7 @@ the public bucket and the staging object deleted. Accepted types: JPEG, PNG
 ```mermaid
 sequenceDiagram
     participant U as Reviewer
-    participant API as Adera API
+    participant API as Kudosay API
     participant S3 as Object storage (private bucket)
     participant M as Moderator
 

@@ -1,6 +1,6 @@
-# Adera mobile (Android-first)
+# Kudosay mobile (Android-first)
 
-Native client for Adera, built with Expo + Expo Router. Companion to the
+Native client for Kudosay, built with Expo + Expo Router. Companion to the
 Go backend in the repo root — see [`../docs/mobile-plan.md`](../docs/mobile-plan.md)
 for product scope and phasing, and [`AGENTS.md`](./AGENTS.md) for Expo-specific
 conventions used in this directory.

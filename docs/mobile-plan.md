@@ -1,6 +1,6 @@
 # Mobile App Plan — Android-first client
 
-**Adera · prepared 2026-08-15.** Companion to [`frontend-handoff.md`](frontend-handoff.md),
+**Kudosay · prepared 2026-08-15.** Companion to [`frontend-handoff.md`](frontend-handoff.md),
 which covers the web/UX research. This document covers the **native mobile client**
 and the backend work it requires. No mobile or web frontend code exists yet.
 

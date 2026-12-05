@@ -6,7 +6,7 @@ export type Settings = {
   dataSaver: boolean;
 };
 
-const STORAGE_KEY = 'adera.settings.v1';
+const STORAGE_KEY = 'kudosay.settings.v1';
 const DEFAULTS: Settings = { dataSaver: false };
 
 let current: Settings = DEFAULTS;

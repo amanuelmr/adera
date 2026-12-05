@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/config"
+	"github.com/kudosay-platform/backend/internal/platform/config"
 )
 
 // HTTP-level coverage for routes added for the mobile client: auth wiring,
@@ -91,13 +91,13 @@ func TestAppVersionRoute(t *testing.T) {
 	a := newTestAPIWith(t, func(c *config.Config) {
 		c.AndroidMinVersion = "1.2.0"
 		c.AndroidLatestVersion = "1.4.0"
-		c.AndroidStoreURL = "https://play.example/adera"
+		c.AndroidStoreURL = "https://play.example/kudosay"
 	})
 
 	status, res := a.do("GET", "/api/v1/app/version?platform=android&version=1.1.9", nil, "")
 	require.Equal(t, http.StatusOK, status, "%v", res)
 	assert.Equal(t, true, data(res)["update_required"])
-	assert.Equal(t, "https://play.example/adera", data(res)["store_url"])
+	assert.Equal(t, "https://play.example/kudosay", data(res)["store_url"])
 
 	_, res = a.do("GET", "/api/v1/app/version?platform=android&version=1.3.0", nil, "")
 	assert.Equal(t, false, data(res)["update_required"])

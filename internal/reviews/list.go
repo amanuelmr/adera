@@ -11,7 +11,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // ListFilter narrows a target's published reviews.

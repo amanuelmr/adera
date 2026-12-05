@@ -10,10 +10,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adera-platform/backend/internal/businesses"
-	"github.com/adera-platform/backend/internal/platform/ratelimit"
-	"github.com/adera-platform/backend/internal/platform/web"
-	"github.com/adera-platform/backend/internal/users"
+	"github.com/kudosay-platform/backend/internal/businesses"
+	"github.com/kudosay-platform/backend/internal/platform/ratelimit"
+	"github.com/kudosay-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/users"
 )
 
 // Handler serves target endpoints.

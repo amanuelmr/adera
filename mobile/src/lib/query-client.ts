@@ -49,7 +49,7 @@ export function shouldPersistQueryKey(queryKey: readonly unknown[]): boolean {
 
 export const queryPersister = createAsyncStoragePersister({
   storage: AsyncStorage,
-  key: 'adera.query-cache.v1',
+  key: 'kudosay.query-cache.v1',
   throttleTime: 1000,
 });
 

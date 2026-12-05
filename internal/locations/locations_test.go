@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/testdb"
+	"github.com/kudosay-platform/backend/internal/platform/testdb"
 )
 
 // addisCityID is fixed by migrations/0010_reference_data.sql.

@@ -37,11 +37,11 @@ it.each([
 });
 
 it('an account change removes the cached data from the device, not only memory', async () => {
-  mockDisk.set('adera.query-cache.v1', '{"clientState":{}}');
+  mockDisk.set('kudosay.query-cache.v1', '{"clientState":{}}');
   queryClient.setQueryData(['categories'], [{ id: 'c1' }]);
 
   await clearQueryCache();
 
   expect(queryClient.getQueryData(['categories'])).toBeUndefined();
-  expect(mockDisk.has('adera.query-cache.v1')).toBe(false);
+  expect(mockDisk.has('kudosay.query-cache.v1')).toBe(false);
 });

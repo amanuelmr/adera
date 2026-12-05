@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adera-platform/backend/internal/appversion"
-	"github.com/adera-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/appversion"
+	"github.com/kudosay-platform/backend/internal/platform/web"
 )
 
 // Environment names.
@@ -160,17 +160,17 @@ func Load() (Config, error) {
 		StorageAccessKey:     os.Getenv("STORAGE_ACCESS_KEY"),
 		StorageSecretKey:     os.Getenv("STORAGE_SECRET_KEY"),
 		StorageUseSSL:        r.bool("STORAGE_USE_SSL", false),
-		StoragePublicBucket:  getEnv("STORAGE_PUBLIC_BUCKET", "adera-public"),
-		StoragePrivateBucket: getEnv("STORAGE_PRIVATE_BUCKET", "adera-private"),
+		StoragePublicBucket:  getEnv("STORAGE_PUBLIC_BUCKET", "kudosay-public"),
+		StoragePrivateBucket: getEnv("STORAGE_PRIVATE_BUCKET", "kudosay-private"),
 		StorageRegion:        getEnv("STORAGE_REGION", "us-east-1"),
-		StoragePublicBaseURL: getEnv("STORAGE_PUBLIC_BASE_URL", "http://localhost:9000/adera-public"),
+		StoragePublicBaseURL: getEnv("STORAGE_PUBLIC_BASE_URL", "http://localhost:9000/kudosay-public"),
 
 		SMTPHost:        os.Getenv("SMTP_HOST"),
 		SMTPPort:        r.int("SMTP_PORT", 587),
 		SMTPUsername:    os.Getenv("SMTP_USERNAME"),
 		SMTPPassword:    os.Getenv("SMTP_PASSWORD"),
 		SMTPFromAddress: os.Getenv("SMTP_FROM_ADDRESS"),
-		SMTPFromName:    getEnv("SMTP_FROM_NAME", "Adera"),
+		SMTPFromName:    getEnv("SMTP_FROM_NAME", "Kudosay"),
 		SMTPTLS:         getEnv("SMTP_TLS", SMTPTLSStartTLS),
 		SMTPTimeout:     r.duration("SMTP_TIMEOUT", 10*time.Second),
 
@@ -184,7 +184,7 @@ func Load() (Config, error) {
 		IOSLatestVersion:     os.Getenv("APP_IOS_LATEST_VERSION"),
 		IOSStoreURL:          os.Getenv("APP_IOS_STORE_URL"),
 
-		AndroidPackage:     getEnv("ANDROID_PACKAGE", "work.amanuel.adera"),
+		AndroidPackage:     getEnv("ANDROID_PACKAGE", "work.amanuel.kudosay"),
 		AndroidCertSHA256s: splitAndTrim(os.Getenv("ANDROID_CERT_SHA256")),
 
 		CORSAllowedOrigins:  splitAndTrim(getEnv("CORS_ALLOWED_ORIGINS", defaultCORSOrigins())),
@@ -197,7 +197,7 @@ func Load() (Config, error) {
 		LogLevel:  getEnv("LOG_LEVEL", "info"),
 		LogFormat: getEnv("LOG_FORMAT", "json"),
 
-		SeedAdminEmail:    getEnv("SEED_ADMIN_EMAIL", "admin@adera.local"),
+		SeedAdminEmail:    getEnv("SEED_ADMIN_EMAIL", "admin@kudosay.local"),
 		SeedAdminPassword: os.Getenv("SEED_ADMIN_PASSWORD"),
 	}
 	src, err := clientIPSource(r)

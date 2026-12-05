@@ -6,7 +6,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/adera-platform/backend/internal/businesses"
+	"github.com/kudosay-platform/backend/internal/businesses"
 )
 
 func TestValidateSocialLinks(t *testing.T) {

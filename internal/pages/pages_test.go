@@ -82,13 +82,13 @@ func TestPickLanguage(t *testing.T) {
 }
 
 func TestTrustCenterRendersInBothLanguages(t *testing.T) {
-	_, mux := newTestHandler(t, Config{BaseURL: "https://adera.example", StoragePublicBaseURL: "https://cdn.example/public"})
+	_, mux := newTestHandler(t, Config{BaseURL: "https://kudosay.example", StoragePublicBaseURL: "https://cdn.example/public"})
 
 	en := get(mux, "/trust")
 	require.Equal(t, http.StatusOK, en.Code)
 	assert.Contains(t, en.Body.String(), `<html lang="en">`)
 	assert.Contains(t, en.Body.String(), "The rating you see is never adjusted")
-	assert.Contains(t, en.Body.String(), `<link rel="canonical" href="https://adera.example/trust">`)
+	assert.Contains(t, en.Body.String(), `<link rel="canonical" href="https://kudosay.example/trust">`)
 
 	am := get(mux, "/trust", "Accept-Language", "am")
 	require.Equal(t, http.StatusOK, am.Code)
@@ -125,17 +125,17 @@ func TestNoInlineStylesOrScripts(t *testing.T) {
 }
 
 func TestLanguageAlternatesAndCanonical(t *testing.T) {
-	_, mux := newTestHandler(t, Config{BaseURL: "https://adera.example"})
+	_, mux := newTestHandler(t, Config{BaseURL: "https://kudosay.example"})
 
 	body := get(mux, "/trust").Body.String()
-	assert.Contains(t, body, `<link rel="canonical" href="https://adera.example/trust">`)
-	assert.Contains(t, body, `<link rel="alternate" hreflang="en" href="https://adera.example/trust?lang=en">`)
-	assert.Contains(t, body, `<link rel="alternate" hreflang="am" href="https://adera.example/trust?lang=am">`)
-	assert.Contains(t, body, `<link rel="alternate" hreflang="x-default" href="https://adera.example/trust">`)
-	assert.Contains(t, body, `<meta property="og:image" content="https://adera.example/static/og.png">`)
+	assert.Contains(t, body, `<link rel="canonical" href="https://kudosay.example/trust">`)
+	assert.Contains(t, body, `<link rel="alternate" hreflang="en" href="https://kudosay.example/trust?lang=en">`)
+	assert.Contains(t, body, `<link rel="alternate" hreflang="am" href="https://kudosay.example/trust?lang=am">`)
+	assert.Contains(t, body, `<link rel="alternate" hreflang="x-default" href="https://kudosay.example/trust">`)
+	assert.Contains(t, body, `<meta property="og:image" content="https://kudosay.example/static/og.png">`)
 
 	am := get(mux, "/trust?lang=am").Body.String()
-	assert.Contains(t, am, `<link rel="canonical" href="https://adera.example/trust?lang=am">`,
+	assert.Contains(t, am, `<link rel="canonical" href="https://kudosay.example/trust?lang=am">`,
 		"a chosen language is its own version")
 }
 
@@ -148,9 +148,9 @@ func TestShareImage(t *testing.T) {
 }
 
 func TestInstallBannerAndDismissal(t *testing.T) {
-	_, mux := newTestHandler(t, Config{BaseURL: "https://adera.example", AndroidStoreURL: "https://play.example/adera"})
+	_, mux := newTestHandler(t, Config{BaseURL: "https://kudosay.example", AndroidStoreURL: "https://play.example/kudosay"})
 
-	assert.Contains(t, get(mux, "/trust").Body.String(), `href="https://play.example/adera"`)
+	assert.Contains(t, get(mux, "/trust").Body.String(), `href="https://play.example/kudosay"`)
 
 	dismiss := get(mux, "/banner/dismiss?next=%2Ftrust%3Flang%3Dam")
 	assert.Equal(t, http.StatusSeeOther, dismiss.Code)
@@ -183,10 +183,10 @@ func TestDismissRedirectStaysOnSite(t *testing.T) {
 }
 
 func TestAssetLinks(t *testing.T) {
-	_, off := newTestHandler(t, Config{AndroidPackage: "work.amanuel.adera"})
+	_, off := newTestHandler(t, Config{AndroidPackage: "work.amanuel.kudosay"})
 	assert.Equal(t, http.StatusNotFound, get(off, "/.well-known/assetlinks.json").Code, "no cert configured yet")
 
-	_, mux := newTestHandler(t, Config{AndroidPackage: "work.amanuel.adera", AndroidCertSHA256s: []string{"AA:BB"}})
+	_, mux := newTestHandler(t, Config{AndroidPackage: "work.amanuel.kudosay", AndroidCertSHA256s: []string{"AA:BB"}})
 	rec := get(mux, "/.well-known/assetlinks.json")
 	require.Equal(t, http.StatusOK, rec.Code)
 	assert.Equal(t, "application/json", rec.Header().Get("Content-Type"))
@@ -202,7 +202,7 @@ func TestAssetLinks(t *testing.T) {
 	require.Len(t, body, 1)
 	assert.Equal(t, []string{"delegate_permission/common.handle_all_urls"}, body[0].Relation)
 	assert.Equal(t, "android_app", body[0].Target.Namespace)
-	assert.Equal(t, "work.amanuel.adera", body[0].Target.PackageName)
+	assert.Equal(t, "work.amanuel.kudosay", body[0].Target.PackageName)
 	assert.Equal(t, []string{"AA:BB"}, body[0].Target.Certs)
 }
 
@@ -226,8 +226,8 @@ func TestRobotsAndFavicon(t *testing.T) {
 	assert.Contains(t, robots.Body.String(), "Disallow: /api/")
 	assert.NotContains(t, robots.Body.String(), "Sitemap:", "no absolute URL without a base URL")
 
-	_, withBase := newTestHandler(t, Config{BaseURL: "https://adera.example/"})
-	assert.Contains(t, get(withBase, "/robots.txt").Body.String(), "Sitemap: https://adera.example/sitemap.xml")
+	_, withBase := newTestHandler(t, Config{BaseURL: "https://kudosay.example/"})
+	assert.Contains(t, get(withBase, "/robots.txt").Body.String(), "Sitemap: https://kudosay.example/sitemap.xml")
 
 	ico := get(mux, "/favicon.ico")
 	assert.Equal(t, http.StatusMovedPermanently, ico.Code)

@@ -4,10 +4,10 @@ import (
 	"encoding/hex"
 	"net/http"
 
-	"github.com/adera-platform/backend/internal/platform/ratelimit"
-	"github.com/adera-platform/backend/internal/platform/security"
-	"github.com/adera-platform/backend/internal/platform/web"
-	"github.com/adera-platform/backend/internal/users"
+	"github.com/kudosay-platform/backend/internal/platform/ratelimit"
+	"github.com/kudosay-platform/backend/internal/platform/security"
+	"github.com/kudosay-platform/backend/internal/platform/web"
+	"github.com/kudosay-platform/backend/internal/users"
 )
 
 // Handler exposes the /auth endpoints plus credential endpoints under

@@ -16,18 +16,18 @@ jobs:
       postgres:
         image: postgres:18-alpine
         env:
-          POSTGRES_USER: adera
-          POSTGRES_PASSWORD: adera
+          POSTGRES_USER: kudosay
+          POSTGRES_PASSWORD: kudosay
           POSTGRES_DB: postgres
         ports:
           - 55432:5432
         options: >-
-          --health-cmd "pg_isready -U adera"
+          --health-cmd "pg_isready -U kudosay"
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
     env:
-      TEST_DATABASE_ADMIN_URL: postgres://adera:adera@localhost:55432/postgres?sslmode=disable
+      TEST_DATABASE_ADMIN_URL: postgres://kudosay:kudosay@localhost:55432/postgres?sslmode=disable
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
@@ -70,13 +70,13 @@ jobs:
       postgres:
         image: postgres:18-alpine
         env:
-          POSTGRES_USER: adera
-          POSTGRES_PASSWORD: adera
+          POSTGRES_USER: kudosay
+          POSTGRES_PASSWORD: kudosay
           POSTGRES_DB: lhci
         ports:
           - 55432:5432
         options: >-
-          --health-cmd "pg_isready -U adera"
+          --health-cmd "pg_isready -U kudosay"
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
@@ -90,7 +90,7 @@ jobs:
           node-version: 24
       - name: Lighthouse
         env:
-          DATABASE_URL: postgres://adera:adera@localhost:55432/lhci?sslmode=disable
+          DATABASE_URL: postgres://kudosay:kudosay@localhost:55432/lhci?sslmode=disable
         run: scripts/lighthouse.sh
       - name: Upload Lighthouse reports
         if: always()
@@ -105,4 +105,4 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Build image
-        run: docker build -t adera-api:ci .
+        run: docker build -t kudosay-api:ci .

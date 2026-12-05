@@ -1,4 +1,4 @@
-# Security and Legal Risk Register — Adera Review Platform (Go + PostgreSQL)
+# Security and Legal Risk Register — Kudosay Review Platform (Go + PostgreSQL)
 
 **Research date:** 2026-07-17. All sources accessed on this date unless noted.
 **Scope disclaimer:** The legal sections document risks for discussion with qualified Ethiopian counsel. Nothing here is legal advice or a legal conclusion.
@@ -27,7 +27,7 @@
 
 ---
 
-## 2. OWASP API Security Top 10 (2023) → Adera Mapping
+## 2. OWASP API Security Top 10 (2023) → Kudosay Mapping
 
 | Risk | Mitigation in this codebase |
 |------|-----------------------------|

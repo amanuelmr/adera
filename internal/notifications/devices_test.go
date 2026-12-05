@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/adera-platform/backend/internal/platform/testdb"
+	"github.com/kudosay-platform/backend/internal/platform/testdb"
 )
 
 // deviceToken builds a token of the minimum accepted length.

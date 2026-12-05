@@ -20,7 +20,7 @@ type CodeHasher struct {
 // equals a key used for anything else.
 func NewCodeHasher(secret string) *CodeHasher {
 	m := hmac.New(sha256.New, []byte(secret))
-	m.Write([]byte("adera one-time code key v1"))
+	m.Write([]byte("kudosay one-time code key v1"))
 	return &CodeHasher{key: m.Sum(nil)}
 }
 
