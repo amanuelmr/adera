@@ -59,3 +59,19 @@ export function unwrap<T extends Envelope>(result: {
   }
   return { data: result.data.data as NonNullable<T['data']>, meta: result.data.meta };
 }
+
+/**
+ * unwrap for list endpoints. The API encodes an empty list as `null` (a nil
+ * Go slice), which every caller would otherwise have to remember; here it
+ * becomes `[]`, so an empty Home or search can't crash on `.length`.
+ */
+export function unwrapList<T extends Envelope>(result: {
+  data?: T;
+  error?: ErrorEnvelope;
+  response: Response;
+}): NonNullable<T['data']> {
+  if (result.error) {
+    throw new ApiError(result.response.status, result.error);
+  }
+  return (result.data?.data ?? []) as NonNullable<T['data']>;
+}

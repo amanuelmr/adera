@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { apiClient, unwrap, ApiError } from '@/api/client';
+import { apiClient, unwrap, unwrapList, ApiError } from '@/api/client';
 import { enqueueHelpfulVote } from '@/features/reviews/offline-queue';
 
 export type ReviewSort = 'newest' | 'highest' | 'lowest' | 'most_helpful';
@@ -13,14 +13,14 @@ export type ReviewFilters = {
 export function useCategories() {
   return useQuery({
     queryKey: ['categories'],
-    queryFn: async () => unwrap(await apiClient.GET('/api/v1/categories')).data,
+    queryFn: async () => unwrapList(await apiClient.GET('/api/v1/categories')),
   });
 }
 
 export function useTopRatedTargets() {
   return useQuery({
     queryKey: ['targets', 'top-rated'],
-    queryFn: async () => unwrap(await apiClient.GET('/api/v1/targets/top-rated')).data,
+    queryFn: async () => unwrapList(await apiClient.GET('/api/v1/targets/top-rated')),
   });
 }
 
@@ -30,16 +30,16 @@ export function useCategoryTargets(categoryId: string | undefined) {
     enabled: !!categoryId,
     queryKey: ['targets', 'top-rated', categoryId],
     queryFn: async () =>
-      unwrap(
+      unwrapList(
         await apiClient.GET('/api/v1/targets/top-rated', { params: { query: { category: categoryId!, limit: 50 } } })
-      ).data,
+      ),
   });
 }
 
 export function useTrendingTargets() {
   return useQuery({
     queryKey: ['targets', 'trending'],
-    queryFn: async () => unwrap(await apiClient.GET('/api/v1/targets/trending')).data,
+    queryFn: async () => unwrapList(await apiClient.GET('/api/v1/targets/trending')),
   });
 }
 
@@ -51,11 +51,11 @@ export function useNearbyTargets(coords: { latitude: number; longitude: number }
     // not a trust-critical aggregate, so the 5-minute default staleTime applies.
     queryKey: ['targets', 'nearby', coords && Math.round(coords.latitude * 1000), coords && Math.round(coords.longitude * 1000)],
     queryFn: async () =>
-      unwrap(
+      unwrapList(
         await apiClient.GET('/api/v1/targets/nearby', {
           params: { query: { lat: coords!.latitude, lng: coords!.longitude } },
         })
-      ).data,
+      ),
   });
 }
 
