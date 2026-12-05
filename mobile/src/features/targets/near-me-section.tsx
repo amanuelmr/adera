@@ -6,7 +6,7 @@ import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { Icon } from '@/components/icon';
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import { AddPlaceLink } from '@/features/places/add-place-link';
 import { useTheme } from '@/hooks/use-theme';
 import { DiscoverSection } from './discover-section';
@@ -29,8 +29,8 @@ export function NearMeSection() {
   return (
     <View style={styles.inset}>
       <Card style={styles.prompt}>
-        <View style={[styles.iconWrap, { backgroundColor: theme.primaryContainer }]}>
-          <Icon name="map-pin" size={22} color="onPrimaryContainer" />
+        <View style={[styles.iconWrap, { backgroundColor: theme.primary }]}>
+          <Icon name="locate" size={22} color="onPrimary" strokeWidth={2.2} />
         </View>
         <View style={styles.promptText}>
           <ThemedText type="headline">{t('nearMe.title')}</ThemedText>
@@ -46,6 +46,7 @@ export function NearMeSection() {
                 <Button
                   title={t('nearMe.openSettings')}
                   variant="secondary"
+                  size="medium"
                   onPress={() => Linking.openSettings()}
                   style={styles.button}
                 />
@@ -53,7 +54,8 @@ export function NearMeSection() {
                 <Button
                   title={t(status === 'idle' ? 'nearMe.show' : 'common.retry')}
                   icon={status === 'idle' ? 'navigation' : 'refresh'}
-                  variant="secondary"
+                  variant="primary"
+                  size="medium"
                   onPress={request}
                   style={styles.button}
                 />
@@ -95,13 +97,13 @@ const styles = StyleSheet.create({
   },
   prompt: {
     flexDirection: 'row',
-    gap: Spacing.twoHalf,
+    gap: 14,
     padding: Spacing.three,
   },
   iconWrap: {
     width: 44,
     height: 44,
-    borderRadius: Radius.md,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
