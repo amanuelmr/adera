@@ -14,3 +14,11 @@ it('throws the API error for an error response', () => {
   const error = { error: { code: 'not_found' as const, message: 'Not found' } };
   expect(() => unwrapList({ error, response: { status: 404 } as Response })).toThrow(ApiError);
 });
+
+it('throws when a successful response has no body', () => {
+  expect(() => unwrapList({ response: ok })).toThrow('Expected response data');
+});
+
+it('throws when the envelope is missing its data field', () => {
+  expect(() => unwrapList({ data: {}, response: ok })).toThrow('Expected response data');
+});

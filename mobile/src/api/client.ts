@@ -63,7 +63,9 @@ export function unwrap<T extends Envelope>(result: {
 /**
  * unwrap for list endpoints. The API encodes an empty list as `null` (a nil
  * Go slice), which every caller would otherwise have to remember; here it
- * becomes `[]`, so an empty Home or search can't crash on `.length`.
+ * becomes `[]`, so an empty Home or search can't crash on `.length`. A body
+ * with no `data` at all is a broken response, not an empty list, and throws
+ * so the screen shows an error with a retry instead of an empty section.
  */
 export function unwrapList<T extends Envelope>(result: {
   data?: T;
@@ -73,5 +75,8 @@ export function unwrapList<T extends Envelope>(result: {
   if (result.error) {
     throw new ApiError(result.response.status, result.error);
   }
-  return (result.data?.data ?? []) as NonNullable<T['data']>;
+  if (result.data?.data === undefined) {
+    throw new Error('Expected response data but received none');
+  }
+  return (result.data.data ?? []) as NonNullable<T['data']>;
 }
