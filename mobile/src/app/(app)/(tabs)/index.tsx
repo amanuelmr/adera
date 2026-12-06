@@ -21,9 +21,6 @@ import { TargetCard, TargetCardSkeletons } from '@/features/targets/target-card'
 import { useCategories, useTopRatedTargets, useTrendingTargets } from '@/features/targets/queries';
 import { PendingSyncBanner } from '@/features/reviews/pending-sync-banner';
 
-// How many busy places Home lists before "See all" would take over.
-const TRENDING_LIMIT = 5;
-
 export default function HomeScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -116,7 +113,7 @@ function TrendingList({ query }: { query: ReturnType<typeof useTrendingTargets> 
       ) : query.isError ? (
         <QueryError onRetry={() => query.refetch()} retrying={query.isRefetching} />
       ) : (
-        query.data.slice(0, TRENDING_LIMIT).map((target, index) => (
+        query.data.map((target, index) => (
           <View
             key={target.id ?? target.slug ?? String(index)}
             style={[
