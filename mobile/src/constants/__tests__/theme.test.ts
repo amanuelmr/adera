@@ -20,6 +20,7 @@ const TEXT_PAIRS = [
   ['text', 'backgroundElement'],
   ['text', 'backgroundSelected'],
   ['textSecondary', 'background'],
+  // Inactive tab labels sit on the tab bar's surface.
   ['textSecondary', 'surface'],
   ['textSecondary', 'backgroundElement'],
   ['primaryText', 'background'],

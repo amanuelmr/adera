@@ -65,7 +65,7 @@ export function TabBar({ state, navigation, insets, unreadCount }: BottomTabBarP
                 <Icon
                   name={spec.icon}
                   size={24}
-                  color={focused ? 'text' : 'textTertiary'}
+                  color={focused ? 'text' : 'textSecondary'}
                   strokeWidth={focused ? 2.4 : 1.9}
                 />
                 {badge ? (
@@ -79,7 +79,7 @@ export function TabBar({ state, navigation, insets, unreadCount }: BottomTabBarP
               numberOfLines={1}
               style={[
                 styles.label,
-                { color: focused || spec.action ? theme.text : theme.textTertiary, fontWeight: focused ? 800 : 600 },
+                { color: focused || spec.action ? theme.text : theme.textSecondary, fontWeight: focused ? 800 : 600 },
               ]}>
               {spec.label}
             </ThemedText>
