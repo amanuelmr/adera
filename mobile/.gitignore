@@ -47,3 +47,7 @@ google-services.json
 
 # Google Play service account for `eas submit` — never commit
 play-service-account.json
+
+# Local AI assistant instructions
+CLAUDE.md
+AGENTS.md
