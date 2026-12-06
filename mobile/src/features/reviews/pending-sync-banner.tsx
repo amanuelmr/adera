@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/components/button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 import { dismissJob, GAVE_UP, retryJob } from './offline-queue';
 import { useOfflineQueue } from './use-offline-queue';
 
@@ -17,14 +17,14 @@ export function PendingSyncBanner() {
   return (
     <View style={styles.container}>
       {pendingCount > 0 ? (
-        <ThemedView type="backgroundSelected" style={styles.banner}>
+        <ThemedView type="backgroundElement" style={styles.banner}>
           <ThemedText type="small">
             {t('sync.pending', { count: pendingCount })}
           </ThemedText>
         </ThemedView>
       ) : null}
       {failedJobs.map((job) => (
-        <ThemedView key={job.id} type="backgroundSelected" style={styles.banner}>
+        <ThemedView key={job.id} type="backgroundElement" style={styles.banner}>
           <ThemedText type="smallBold">
             {t(job.type === 'review-submission' ? 'sync.reviewFailed' : 'sync.voteFailed')}
           </ThemedText>
@@ -51,7 +51,6 @@ export function PendingSyncBanner() {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: Spacing.four,
     gap: Spacing.two,
   },
   actions: {
@@ -59,7 +58,7 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   banner: {
-    borderRadius: Spacing.two,
+    borderRadius: Radius.button,
     padding: Spacing.three,
     gap: Spacing.two,
   },

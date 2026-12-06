@@ -3,8 +3,11 @@
  * elevation and the type scale. Screens use these through useTheme() and
  * ThemedText rather than literal values.
  *
- * Brand: a deep green for trust and actions, amber for ratings, on a warm
- * off-white — the same green as the website (internal/pages/static/site.css).
+ * Brand: ink and one green, taken from the logo. Green is an accent, not a
+ * wash: it marks the main action, progress and proof (verified ticks, the
+ * Reality Check). Everything else is ink on white and soft greys. The green
+ * is too light to carry white text or to be text on white, so buttons put
+ * ink on it and links use the darker `primaryText`.
  * Every text/background pair meets WCAG AA (src/constants/__tests__/theme.test.ts).
  */
 
@@ -13,76 +16,98 @@ import '@/global.css';
 import { Platform } from 'react-native';
 
 const palette = {
-  green900: '#08452F',
-  green700: '#0B6E4F',
-  green300: '#4FC79A',
-  green100: '#DCEFE6',
-  green950: '#062B1E',
+  green: '#1CBA79',
+  green700: '#0E7C4F',
+  green800: '#0B6B44',
+  green100: '#E6F6EE',
+  green300: '#4FD69C',
   greenDark: '#12382B',
   greenDarkText: '#BDEBD6',
-  amber: '#F2A900',
-  amberLight: '#F5B82E',
-  ink: '#1B1F1D',
-  warmWhite: '#FAF7F2',
+  ink: '#1B2028',
+  inkDeep: '#111417',
   white: '#FFFFFF',
-  sand100: '#F1ECE3',
-  sand200: '#E5DED2',
-  sand300: '#DDD5C8',
-  stone600: '#5A615D',
-  night: '#111413',
-  night800: '#1A1E1C',
-  night700: '#242927',
-  night600: '#2F3532',
-  night500: '#3A413D',
-  mist: '#F2F1EC',
-  mist400: '#A9B0AC',
-  red700: '#B3261E',
+  grey50: '#F0F2EF',
+  grey100: '#E4E8E4',
+  grey200: '#DCE0DC',
+  grey300: '#D5D9D5',
+  slate600: '#5D6168',
+  slate400: '#8D9299',
+  night800: '#1B2028',
+  night700: '#252B34',
+  night600: '#303742',
+  night500: '#3A424E',
+  mist: '#F2F3F1',
+  mist400: '#A9AFB7',
+  red700: '#B42F25',
+  red50: '#FBEAE8',
   red300: '#F2857B',
-  orange800: '#9A4D00',
-  orange300: '#F2A65A',
+  redDark: '#3A1F1D',
+  amber800: '#8A5300',
+  amber50: '#FFF3DC',
+  amber300: '#F2A65A',
+  amberDark: '#3A2C14',
 } as const;
 
 export const Colors = {
   light: {
-    // Surfaces: the page, then cards on it, then fills inside cards.
-    background: palette.warmWhite,
+    // Surfaces: the page, cards on it, then fills (search bar, chips, inputs).
+    background: palette.white,
     surface: palette.white,
-    backgroundElement: palette.sand100,
-    backgroundSelected: palette.sand200,
-    border: palette.sand300,
+    backgroundElement: palette.grey50,
+    backgroundSelected: palette.grey100,
+    border: palette.grey100,
+    // Input outlines: a step darker than dividers so fields read as fields.
+    borderStrong: palette.grey200,
     // Text.
     text: palette.ink,
-    textSecondary: palette.stone600,
-    // Brand.
-    primary: palette.green700,
-    onPrimary: palette.white,
+    textSecondary: palette.slate600,
+    // Hints and inactive tab labels only — not for reading text.
+    textTertiary: palette.slate400,
+    // Brand. `primary` is the fill for the main action; never text on white.
+    primary: palette.green,
+    onPrimary: palette.ink,
+    primaryText: palette.green700,
     primaryContainer: palette.green100,
-    onPrimaryContainer: palette.green900,
-    // Stars and rating bars. Always shown with the number beside them, so
-    // the colour is never the only carrier of the rating.
-    rating: palette.amber,
+    onPrimaryContainer: palette.green800,
+    // Selected chips, segmented controls and toggles' "on" ink.
+    selected: palette.ink,
+    onSelected: palette.white,
+    // Stars and rating bars, in ink: green stays the only accent. Always
+    // shown with the number beside them.
+    rating: palette.ink,
+    ratingEmpty: palette.grey300,
     // States.
     verified: palette.green700,
-    warning: palette.orange800,
+    warning: palette.amber800,
+    warningContainer: palette.amber50,
     danger: palette.red700,
-    scrim: 'rgba(0,0,0,0.45)',
+    dangerContainer: palette.red50,
+    scrim: 'rgba(14,16,19,0.45)',
   },
   dark: {
-    background: palette.night,
+    background: palette.inkDeep,
     surface: palette.night800,
     backgroundElement: palette.night700,
     backgroundSelected: palette.night600,
-    border: palette.night500,
+    border: palette.night600,
+    borderStrong: palette.night500,
     text: palette.mist,
     textSecondary: palette.mist400,
-    primary: palette.green300,
-    onPrimary: palette.green950,
+    textTertiary: palette.slate400,
+    primary: palette.green,
+    onPrimary: palette.inkDeep,
+    primaryText: palette.green300,
     primaryContainer: palette.greenDark,
     onPrimaryContainer: palette.greenDarkText,
-    rating: palette.amberLight,
+    selected: palette.mist,
+    onSelected: palette.inkDeep,
+    rating: palette.mist,
+    ratingEmpty: palette.night500,
     verified: palette.green300,
-    warning: palette.orange300,
+    warning: palette.amber300,
+    warningContainer: palette.amberDark,
     danger: palette.red300,
+    dangerContainer: palette.redDark,
     scrim: 'rgba(0,0,0,0.6)',
   },
 } as const;
@@ -130,7 +155,11 @@ export const Spacing = {
 export const Radius = {
   xs: 4,
   sm: 8,
+  /** Inputs. */
   md: 12,
+  /** Buttons, search bar, thumbnails. */
+  button: 14,
+  /** Cards and photos. */
   lg: 16,
   xl: 24,
   full: 999,

@@ -31,7 +31,6 @@ export default function AppLayout() {
       ) : null}
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="search" options={{ title: t('nav.search') }} />
         <Stack.Screen name="target/[idOrSlug]/index" options={{ title: '' }} />
         <Stack.Screen name="category/[id]" options={{ title: '' }} />
         <Stack.Screen name="t/[slug]" options={{ headerShown: false }} />

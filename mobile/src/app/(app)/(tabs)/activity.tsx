@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useAuth } from '@/auth/context';
 import { Button } from '@/components/button';
+import { EmptyState } from '@/components/empty-state';
 import { QueryError } from '@/components/query-error';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -18,6 +20,29 @@ import type { components } from '@/api/schema';
 type Notification = components['schemas']['Notification'];
 
 export default function ActivityScreen() {
+  const { status } = useAuth();
+  // The tab is always there; a signed-out reader sees why it's empty
+  // instead of an error from an endpoint that needs an account.
+  return status === 'signedIn' ? <NotificationsList /> : <SignedOutActivity />;
+}
+
+function SignedOutActivity() {
+  const { t } = useTranslation();
+  return (
+    <ThemedView style={styles.container}>
+      <SafeAreaView style={[styles.safeArea, styles.signedOut]} edges={['top']}>
+        <EmptyState
+          icon="bell"
+          title={t('activity.signedOutTitle')}
+          body={t('activity.signedOutBody')}
+          action={{ label: t('common.signIn'), onPress: () => router.push('/sign-in') }}
+        />
+      </SafeAreaView>
+    </ThemedView>
+  );
+}
+
+function NotificationsList() {
   const { t } = useTranslation();
   const [unreadOnly, setUnreadOnly] = useState(false);
   const notifications = useNotifications(unreadOnly);
@@ -44,7 +69,7 @@ export default function ActivityScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
         <FlatList
           data={items}
           keyExtractor={(item) => item.id}
@@ -107,6 +132,9 @@ const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
+  },
+  signedOut: {
+    justifyContent: 'center',
   },
   list: {
     padding: Spacing.four,

@@ -8,7 +8,8 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 
 export type DiscoverSectionProps<T> = {
-  title: string;
+  /** Left out for rows that need no heading, like Home's categories. */
+  title?: string;
   query: UseQueryResult<T[]>;
   /** Without one, the whole section is left out while it has nothing to show. */
   emptyLabel?: string;
@@ -31,15 +32,17 @@ export function DiscoverSection<T>({
   placeholder,
   keyExtractor,
   renderItem,
-  gap = Spacing.twoHalf,
+  gap = 14,
 }: DiscoverSectionProps<T>) {
   if (!emptyLabel && query.isSuccess && query.data.length === 0) return null;
 
   return (
     <View style={styles.section}>
-      <View style={styles.header}>
-        <SectionHeader title={title} />
-      </View>
+      {title ? (
+        <View style={styles.header}>
+          <SectionHeader title={title} />
+        </View>
+      ) : null}
       {query.isPending ? (
         <View style={styles.inset}>{placeholder}</View>
       ) : query.isError ? (
@@ -67,7 +70,7 @@ export function DiscoverSection<T>({
 
 const styles = StyleSheet.create({
   section: {
-    gap: Spacing.one,
+    gap: Spacing.twoHalf,
   },
   header: {
     paddingHorizontal: Spacing.four,
@@ -78,7 +81,5 @@ const styles = StyleSheet.create({
   },
   list: {
     paddingHorizontal: Spacing.four,
-    // Room for the cards' shadow, which a horizontal list would clip.
-    paddingVertical: Spacing.one,
   },
 });

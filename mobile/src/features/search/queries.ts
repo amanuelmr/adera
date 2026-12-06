@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { apiClient, unwrap } from '@/api/client';
+import { apiClient, unwrapList } from '@/api/client';
 import type { SearchFilters } from './types';
 
 export function useSearchTargets(query: string, filters: SearchFilters) {
@@ -10,7 +10,7 @@ export function useSearchTargets(query: string, filters: SearchFilters) {
     enabled: trimmed.length >= 2,
     queryKey: ['search', 'targets', trimmed, filters],
     queryFn: async () =>
-      unwrap(
+      unwrapList(
         await apiClient.GET('/api/v1/search/targets', {
           params: {
             query: {
@@ -22,6 +22,6 @@ export function useSearchTargets(query: string, filters: SearchFilters) {
             },
           },
         })
-      ).data,
+      ),
   });
 }

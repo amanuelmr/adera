@@ -5,29 +5,34 @@ import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing, type ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
 
-const VARIANTS: Record<ButtonVariant, { background?: ThemeColor; foreground: ThemeColor }> = {
-  // The one main action on a screen.
+const VARIANTS: Record<ButtonVariant, { background?: ThemeColor; foreground: ThemeColor; border?: ThemeColor }> = {
+  // The one main action on a screen: green with ink text.
   primary: { background: 'primary', foreground: 'onPrimary' },
-  // Supporting actions: a tinted fill, not competing with primary.
-  secondary: { background: 'primaryContainer', foreground: 'onPrimaryContainer' },
+  // Supporting actions: a quiet grey fill, so green stays singular.
+  secondary: { background: 'backgroundElement', foreground: 'text' },
+  outline: { foreground: 'text', border: 'borderStrong' },
   // Low-emphasis actions in rows and cards.
-  ghost: { foreground: 'primary' },
-  destructive: { background: 'backgroundElement', foreground: 'danger' },
+  ghost: { foreground: 'text' },
+  destructive: { background: 'dangerContainer', foreground: 'danger' },
 };
+
+export type ButtonSize = 'large' | 'medium';
 
 export type ButtonProps = Omit<PressableProps, 'children'> & {
   title: string;
   loading?: boolean;
   variant?: ButtonVariant;
   icon?: IconName;
+  /** large (52, default) for screen actions; medium (44) inside cards. */
+  size?: ButtonSize;
 };
 
-export function Button({ title, loading, variant = 'primary', icon, disabled, style, ...pressableProps }: ButtonProps) {
+export function Button({ title, loading, variant = 'primary', icon, size = 'large', disabled, style, ...pressableProps }: ButtonProps) {
   const theme = useTheme();
   const isDisabled = disabled || loading;
-  const { background, foreground } = VARIANTS[variant];
+  const { background, foreground, border } = VARIANTS[variant];
 
   return (
     <Pressable
@@ -36,9 +41,11 @@ export function Button({ title, loading, variant = 'primary', icon, disabled, st
       disabled={isDisabled}
       style={(state) => [
         styles.base,
+        size === 'medium' && styles.medium,
         {
           backgroundColor: background ? theme[background] : 'transparent',
-          opacity: isDisabled ? 0.5 : state.pressed ? 0.8 : 1,
+          borderColor: border ? theme[border] : 'transparent',
+          opacity: isDisabled ? 0.45 : state.pressed ? 0.82 : 1,
         },
         typeof style === 'function' ? style(state) : style,
       ]}
@@ -47,8 +54,8 @@ export function Button({ title, loading, variant = 'primary', icon, disabled, st
         <ActivityIndicator color={theme[foreground]} />
       ) : (
         <>
-          {icon ? <Icon name={icon} size={18} color={foreground} /> : null}
-          <ThemedText type="smallBold" themeColor={foreground}>
+          {icon ? <Icon name={icon} size={20} color={foreground} strokeWidth={2.2} /> : null}
+          <ThemedText themeColor={foreground} style={size === 'medium' ? styles.labelMedium : styles.label}>
             {title}
           </ThemedText>
         </>
@@ -59,12 +66,27 @@ export function Button({ title, loading, variant = 'primary', icon, disabled, st
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 48,
-    borderRadius: Radius.md,
+    minHeight: 52,
+    borderRadius: Radius.button,
+    borderWidth: 1.5,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.two,
     paddingHorizontal: Spacing.four,
+  },
+  medium: {
+    minHeight: 44,
+    paddingHorizontal: Spacing.three,
+  },
+  label: {
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: 800,
+  },
+  labelMedium: {
+    fontSize: 15,
+    lineHeight: 20,
+    fontWeight: 700,
   },
 });

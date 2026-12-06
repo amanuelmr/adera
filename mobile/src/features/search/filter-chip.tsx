@@ -23,16 +23,14 @@ export function FilterChip({ label, selected, onPress, icon }: FilterChipProps) 
       }}
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      // Visually 36px tall; the touch area extends to the 44px minimum.
-      hitSlop={{ top: 4, bottom: 4 }}
-      style={[
+      // Visually 38px tall; the touch area extends to the 44px minimum.
+      hitSlop={{ top: 3, bottom: 3 }}
+      style={({ pressed }) => [
         styles.chip,
-        selected
-          ? { backgroundColor: theme.primaryContainer, borderColor: theme.primary }
-          : { backgroundColor: theme.surface, borderColor: theme.border },
+        { backgroundColor: selected ? theme.selected : theme.backgroundElement, opacity: pressed ? 0.8 : 1 },
       ]}>
-      {icon ? <Icon name={icon} size={16} color={selected ? 'onPrimaryContainer' : 'textSecondary'} /> : null}
-      <ThemedText type={selected ? 'smallBold' : 'small'} themeColor={selected ? 'onPrimaryContainer' : 'text'}>
+      {icon ? <Icon name={icon} size={16} color={selected ? 'onSelected' : 'text'} /> : null}
+      <ThemedText type="smallBold" themeColor={selected ? 'onSelected' : 'text'}>
         {label}
       </ThemedText>
     </Pressable>
@@ -41,10 +39,9 @@ export function FilterChip({ label, selected, onPress, icon }: FilterChipProps) 
 
 const styles = StyleSheet.create({
   chip: {
-    minHeight: 36,
+    minHeight: 38,
     borderRadius: Radius.full,
-    borderWidth: 1,
-    paddingHorizontal: Spacing.twoHalf,
+    paddingHorizontal: 14,
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.one,

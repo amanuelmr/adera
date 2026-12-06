@@ -10,7 +10,7 @@ export type RatingStarsProps = {
 };
 
 /**
- * Five amber stars for a rating, to the nearest half. Read by screen readers
+ * Five ink stars for a rating, to the nearest half. Read by screen readers
  * as "Rated 4.3 out of 5"; screens show the number beside it as well, so the
  * colour is never the only way to read the rating.
  */
@@ -24,7 +24,7 @@ export function RatingStars({ rating, size = 16 }: RatingStarsProps) {
       accessibilityLabel={t('rating.outOfFive', { rating: rating.toFixed(1) })}>
       {starsFor(rating).map((fill, i) => (
         <View key={i} style={{ width: size, height: size }}>
-          <Icon name="star" size={size} color={fill === 'full' ? 'rating' : 'border'} filled />
+          <Icon name="star" size={size} color={fill === 'full' ? 'rating' : 'ratingEmpty'} filled />
           {fill === 'half' ? (
             <View style={StyleSheet.absoluteFill}>
               <Icon name="star-half" size={size} color="rating" filled />

@@ -17,7 +17,7 @@ import { useCategories } from '@/features/targets/queries';
 import { TargetCard } from '@/features/targets/target-card';
 import { useTheme } from '@/hooks/use-theme';
 
-export default function SearchScreen() {
+export default function ExploreScreen() {
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ category?: string }>();
   const categories = useCategories();
@@ -27,6 +27,15 @@ export default function SearchScreen() {
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [filters, setFilters] = useState<SearchFilters>(params.category ? { category: params.category } : {});
   const [sheetVisible, setSheetVisible] = useState(false);
+
+  // Explore is a tab and stays mounted, so the initial state above only sees
+  // the first category it was opened with. A later one is applied while
+  // rendering, the pattern React recommends over an effect for this.
+  const [appliedCategory, setAppliedCategory] = useState(params.category);
+  if (params.category !== appliedCategory) {
+    setAppliedCategory(params.category);
+    if (params.category) setFilters((current) => ({ ...current, category: params.category }));
+  }
 
   // Debounced so typing doesn't fire a rate-limited request per keystroke.
   useEffect(() => {
@@ -42,10 +51,9 @@ export default function SearchScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea} edges={['bottom']}>
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
         <View style={styles.searchRow}>
           <TextInput
-            autoFocus
             value={query}
             onChangeText={setQuery}
             placeholder={t('search.placeholder')}

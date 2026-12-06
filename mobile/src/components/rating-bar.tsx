@@ -11,11 +11,11 @@ export type RatingBarProps = {
 };
 
 /** A filled bar on a visible track, for star distributions and criterion scores. */
-export function RatingBar({ fraction, color = 'rating', height = 8 }: RatingBarProps) {
+export function RatingBar({ fraction, color = 'rating', height = 6 }: RatingBarProps) {
   const theme = useTheme();
   const width = `${Math.round(Math.min(1, Math.max(0, fraction)) * 100)}%` as const;
   return (
-    <View style={[styles.track, { height, backgroundColor: theme.backgroundSelected }]}>
+    <View style={[styles.track, { height, backgroundColor: theme.backgroundElement }]}>
       <View style={[styles.fill, { width, backgroundColor: theme[color] }]} />
     </View>
   );
