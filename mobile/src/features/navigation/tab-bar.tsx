@@ -1,6 +1,7 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/icon';
 import { ThemedText } from '@/components/themed-text';
@@ -15,9 +16,16 @@ type TabSpec = { icon: IconName; label: string; action?: boolean };
  * is the thing the app exists for, so it sits in the middle as the only
  * green control, rather than hiding behind a place's page.
  */
-export function TabBar({ state, navigation, insets, unreadCount }: BottomTabBarProps & { unreadCount: number }) {
+export function TabBar({
+  state,
+  navigation,
+  descriptors,
+  insets,
+  unreadCount,
+}: BottomTabBarProps & { unreadCount: number }) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const keyboardVisible = useKeyboardVisible();
 
   const tabs: Record<string, TabSpec> = {
     index: { icon: 'home', label: t('tabs.home') },
@@ -26,6 +34,11 @@ export function TabBar({ state, navigation, insets, unreadCount }: BottomTabBarP
     activity: { icon: 'bell', label: t('tabs.activity') },
     account: { icon: 'profile', label: t('tabs.profile') },
   };
+
+  // A custom tab bar has to honour this option itself. Without it, Android
+  // lifts the bar above the keyboard, over Explore's and Review's results.
+  const hideOnKeyboard = descriptors[state.routes[state.index].key]?.options.tabBarHideOnKeyboard;
+  if (hideOnKeyboard && keyboardVisible) return null;
 
   return (
     <View
@@ -88,6 +101,19 @@ export function TabBar({ state, navigation, insets, unreadCount }: BottomTabBarP
       })}
     </View>
   );
+}
+
+function useKeyboardVisible() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', () => setVisible(true));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setVisible(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return visible;
 }
 
 const styles = StyleSheet.create({

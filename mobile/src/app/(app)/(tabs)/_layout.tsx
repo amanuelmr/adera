@@ -15,7 +15,7 @@ export default function TabsLayout() {
   const unread = signedIn ? (unreadCount.data?.unread_count ?? 0) : 0;
 
   return (
-    <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <TabBar {...props} unreadCount={unread} />}>
+    <Tabs screenOptions={{ headerShown: false, tabBarHideOnKeyboard: true }} tabBar={(props) => <TabBar {...props} unreadCount={unread} />}>
       <Tabs.Screen name="index" />
       <Tabs.Screen name="explore" />
       <Tabs.Screen name="write" />
