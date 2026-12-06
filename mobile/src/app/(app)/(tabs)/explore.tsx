@@ -28,6 +28,15 @@ export default function ExploreScreen() {
   const [filters, setFilters] = useState<SearchFilters>(params.category ? { category: params.category } : {});
   const [sheetVisible, setSheetVisible] = useState(false);
 
+  // Explore is a tab and stays mounted, so the initial state above only sees
+  // the first category it was opened with. A later one is applied while
+  // rendering, the pattern React recommends over an effect for this.
+  const [appliedCategory, setAppliedCategory] = useState(params.category);
+  if (params.category !== appliedCategory) {
+    setAppliedCategory(params.category);
+    if (params.category) setFilters((current) => ({ ...current, category: params.category }));
+  }
+
   // Debounced so typing doesn't fire a rate-limited request per keystroke.
   useEffect(() => {
     const timeout = setTimeout(() => setDebouncedQuery(query), 400);
